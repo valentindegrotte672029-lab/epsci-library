@@ -201,6 +201,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .row.between { justify-content: space-between; }
+.head.row { flex-direction: row; align-items: flex-end; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--sheet); flex-wrap: wrap; }
 .seg button { border: 0; background: transparent; padding: 7px 14px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--graphite); }
 .seg button + button { border-left: 1px solid var(--rule); }
@@ -409,6 +410,19 @@ details.qt .qt-body dd { margin: 0; }
 .day-tl .tm { font-family: var(--f-mono); font-size: 13px; color: var(--carmine); padding-top: 2px; }
 @media (max-width: 480px) { .day-tl li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 
+/* ---------- Official resources ---------- */
+.res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.res { display: flex; flex-direction: column; gap: 8px; padding: 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+.res.done { background: var(--ok-soft); }
+.res .meta { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--carmine); display: flex; justify-content: space-between; gap: 8px; }
+.res h4 a { color: var(--ink); text-decoration: none; }
+.res h4 a:hover { color: var(--carmine-ink); text-decoration: underline; }
+.res p { font-size: 14.5px; }
+.res .task { margin-top: auto; font-size: 13px; color: var(--graphite); }
+a.ext::after { content: " ↗"; font-family: var(--f-mono); font-size: .85em; }
+.official { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 12px 16px; border: 1px dashed var(--carmine); border-radius: 6px; background: var(--sheet); font-size: 14.5px; }
+.official .small { flex-basis: 100%; }
+
 footer.foot { font-size: 13px; color: var(--graphite); border-top: 1px solid var(--rule); padding-top: 20px; }
 
 
@@ -521,6 +535,7 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
     <a href="#exams" class="hot"><span class="n">M</span><span>Mock exams</span><span class="t">3 full</span></a>
     <a href="#vocabulary"><span class="n">Aa</span><span>Vocabulary &amp; grammar</span><span class="t"></span></a>
     <a href="#mock"><span class="n">?</span><span>Rules quiz</span><span class="t">25 Qs</span></a>
+    <a href="#resources"><span class="n">↗</span><span>Official resources</span><span class="t">IDP</span></a>
     <a href="#test-day"><span class="n">✓</span><span>Test day</span><span class="t"></span></a>
   </nav>
   <div class="mini-cd"><strong id="miniCd">6</strong><span id="miniCdLabel">days to test day</span></div>
@@ -672,6 +687,8 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
     </ol>
   </div>
 
+  <div class="official"><span class="tag">Official practice</span><a class="ext" href="https://ielts.idp.com/prepare/all-test-types/listening" target="_blank" rel="noopener">IDP Listening hub: paper and computer tests with answers</a><a class="ext" href="https://ielts.idp.com/singapore/prepare/ielts-familiarisation-tests" target="_blank" rel="noopener">Computer familiarisation test</a><span class="small muted">The hub also has a short expert video on each of the four parts, articles on form, matching and flow-chart questions, and podcast Episode 5 on Listening.</span></div>
+
   <div class="card" id="dictation">
     <div class="card-head">
       <div class="head"><span class="tag">Drill · uses your device's voice</span><h3>Dictation: names, numbers and spelling</h3></div>
@@ -760,6 +777,8 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
     <h2>Question types and how to attack them</h2>
     <div class="qt-list" id="qtList"></div>
   </div>
+
+  <div class="official"><span class="tag">Official practice</span><a class="ext" href="https://ielts.idp.com/prepare/all-test-types/reading" target="_blank" rel="noopener">IDP Reading hub</a><a class="ext" href="https://ielts.idp.com/prepare/article-free-practice-tests" target="_blank" rel="noopener">Academic and General Training sample questions</a><a class="ext" href="https://ielts.idp.com/singapore/results/scores/reading" target="_blank" rel="noopener">How Reading is scored</a><span class="small muted">General Training Reading has three parts: two or three short texts, then two work-related texts, then one long text.</span></div>
 
   <div class="card" id="tfngTrainer">
     <div class="card-head">
@@ -925,6 +944,7 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
       <div class="cell"><span class="k">E · Example</span><p>A specific, realistic example. It doesn't need statistics.</p></div>
       <div class="cell"><span class="k">L · Link</span><p>Connect back to the question or your position.</p></div>
     </div>
+    <p class="note small"><strong>Introductions, as IDP's experts put it:</strong> open with a general statement about the topic, narrow it to the exact question in a sentence or two, then state your position. Use your own words; copying the question shows neither understanding nor range.</p>
     <p class="small"><strong>Sample task.</strong> Some people believe that university students should be required to study subjects outside their main field, such as art or history for science students. To what extent do you agree or disagree?</p>
     <div class="model" id="modelT2">
       <span class="tag">Model answer · opinion essay</span>
@@ -949,6 +969,18 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
       <div class="lang"><h4>Concluding</h4><ul><li>In conclusion, / To sum up,</li><li>Task 1: Overall, (as the overview)</li><li>Not “In a nutshell” or “Last but not least”</li></ul></div>
     </div>
     <p class="note small">Cohesion is also reference and substitution: <em>this trend</em>, <em>such policies</em>, <em>the former</em>, <em>these figures</em>. Starting every sentence with a linker is what examiners call mechanical.</p>
+  </div>
+
+  <div class="block" id="wop">
+    <div class="head"><span class="eyebrow">New test option · since July 2026</span><h2>Computer test, Writing on paper</h2></div>
+    <p>Selected centres now let you take Listening and Reading on screen but handwrite the Writing paper. It exists for Academic and General Training (not IELTS for UKVI). Tasks, timing and marking are identical to the typed version.</p>
+    <div class="grid g3">
+      <div class="cell"><span class="k">What changes</span><p>A short instruction video plays, then you raise your hand for the answer sheet and a pen. Both tasks stay on screen for the whole hour, you can ask for extra paper, and the invigilator collects your sheets before you leave.</p></div>
+      <div class="cell"><span class="k">How to practise</span><p>Open an official Writing practice test on screen, set 20 and then 40 minutes, and handwrite on paper. The studio below works the same way: read the prompt here, write on paper beside it.</p></div>
+      <div class="cell"><span class="k">Count without a counter</span><p>There is no word counter on paper. Count the words in three of your lines and average them, so you know how many lines make 150 and 250. Keep the handwriting readable.</p></div>
+    </div>
+    <p class="small muted">Typed or handwritten, the same certified examiners mark with the same four criteria. Results arrive in 1 to 5 days.</p>
+    <div class="official"><span class="tag">Official practice</span><a class="ext" href="https://ielts.idp.com/prepare/all-test-types/writing" target="_blank" rel="noopener">IDP Writing hub</a><a class="ext" href="https://ielts.idp.com/prepare/article-how-to-prepare-for-writing-on-paper" target="_blank" rel="noopener">Writing on paper guide and tutorial video</a><a class="ext" href="https://ielts.idp.com/singapore/results/scores/writing" target="_blank" rel="noopener">Writing band descriptors</a><span class="small muted">Look for the 7-part “How your IELTS Writing test is marked” video series in the library: about 5 minutes each, with sample answers at different bands.</span></div>
   </div>
 
   <div class="card" id="studio">
@@ -991,7 +1023,7 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
     <h2>The three parts</h2>
     <div class="grid g3">
       <div class="cell"><span class="part-n">1</span><h4>Interview · 4–5 min</h4><p>Questions about familiar topics: home, work or studies, hobbies, food. Answer in two or three sentences: answer, reason, detail.</p><p class="muted small">If you don't understand, the examiner can repeat the question but not explain it.</p></div>
-      <div class="cell"><span class="part-n">2</span><h4>Long turn · 3–4 min</h4><p>You get a task card, one minute to prepare with paper and pencil, then speak for up to two minutes. Keep going until the examiner stops you.</p><p class="muted small">There may be one or two short follow-up questions.</p></div>
+      <div class="cell"><span class="part-n">2</span><h4>Long turn · 3–4 min</h4><p>You get a task card, one minute to prepare with paper and pencil, then speak for up to two minutes. Keep going until the examiner stops you.</p><p class="muted small">You may look at your notes while you speak, so write keywords, not sentences. One or two short follow-up questions may follow.</p></div>
       <div class="cell"><span class="part-n">3</span><h4>Discussion · 4–5 min</h4><p>Abstract questions linked to the Part 2 topic: society, causes, the future. Give opinions, reasons, examples and comparisons.</p><p class="muted small">Here the examiner can rephrase a question if you ask.</p></div>
     </div>
     <div class="grid g4">
@@ -1001,6 +1033,8 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
       <div class="cell"><span class="k">25%</span><h4>Pronunciation</h4><p>Being easy to understand: stress, rhythm, intonation. Your accent itself is not penalised.</p></div>
     </div>
   </div>
+
+  <div class="official"><span class="tag">Official practice</span><a class="ext" href="https://ielts.idp.com/prepare/all-test-types/speaking" target="_blank" rel="noopener">IDP Speaking hub: sample questions and test videos</a><a class="ext" href="https://ielts.idp.com/singapore/results/scores/speaking" target="_blank" rel="noopener">Speaking band descriptors</a><span class="small muted">Speaking is always face to face with an examiner, whichever way you take the written papers.</span></div>
 
   <div class="card" id="part1">
     <div class="card-head">
@@ -1115,6 +1149,21 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
   </div>
 
   <div class="block">
+    <h2>Stop repeating the same words</h2>
+    <p class="muted small">The three paraphrasing moves IDP's experts recommend. Use them on the question's keywords before you start writing.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Move</th><th>Instead of</th><th>Try</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Synonyms for the keywords</strong></td><td><span class="bad-ex">problem… problem… problem</span></td><td><span class="good-ex">issue, challenge, drawback</span></td></tr>
+          <tr><td><strong>More specific nouns</strong></td><td><span class="bad-ex">people</span></td><td><span class="good-ex">commuters, residents, employers, retirees</span> (whoever you actually mean)</td></tr>
+          <tr><td><strong>Change the word form or structure</strong></td><td>Cities <em>pollute</em> rivers.</td><td><span class="good-ex">River <em>pollution</em> is largely caused by cities.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
     <h2>Errors that cost marks</h2>
     <div class="tbl-wrap">
       <table id="errorsTable">
@@ -1185,6 +1234,105 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
   </div>
 </section>
 
+<!-- ======================= RESOURCES ======================= -->
+<section class="view" data-view="resources" hidden>
+  <header class="head">
+    <span class="eyebrow">From the IDP IELTS Prepare Hub</span>
+    <h1>Official resources</h1>
+    <p class="lede">The free official material from IDP, one of the co-owners of IELTS, sorted by what it does for you. Each card says what it is, how long it takes and who it suits. Links open the IDP site in a new tab; tick a card once you've used it.</p>
+  </header>
+
+  <div class="block">
+    <div class="head"><span class="eyebrow">Short on time</span><h2>Four to use before test day</h2></div>
+    <ol class="clean">
+      <li><strong>Warm up with the English self-assessment.</strong> About 20 minutes of Listening and Reading, scored instantly, with tips on what to revise. <a class="ext" href="https://ielts.idp.com/diagnostic-tool-preparation" target="_blank" rel="noopener">Open it</a></li>
+      <li><strong>Use the official familiarisation test as your full mock.</strong> It reproduces the real computer screens for Listening, Reading and Writing. It is untimed by default, so set your own clock: 30, 60, then 60 minutes. <a class="ext" href="https://ielts.idp.com/singapore/prepare/ielts-familiarisation-tests" target="_blank" rel="noopener">Open it</a></li>
+      <li><strong>Check your last practice answers against the band descriptors.</strong> These are the exact criteria examiners use. <a class="ext" href="https://ielts.idp.com/singapore/results/scores/writing" target="_blank" rel="noopener">Writing</a> · <a class="ext" href="https://ielts.idp.com/singapore/results/scores/speaking" target="_blank" rel="noopener">Speaking</a></li>
+      <li><strong>Read IDP's test-day pages</strong> for what to bring and how the day runs. <a class="ext" href="https://ielts.idp.com/singapore/about/test-day/what-to-bring" target="_blank" rel="noopener">What to bring</a> · <a class="ext" href="https://ielts.idp.com/singapore/about/test-day" target="_blank" rel="noopener">Test-day tips</a></li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <div class="head row between"><div class="head"><span class="eyebrow">The Prepare Hub</span><h2>Every resource, and who it's for</h2></div><span class="score" id="resScore"></span></div>
+    <div class="res-grid" id="resGrid">
+      <div class="res" data-res="self"><span class="meta"><span>Diagnostic</span><span>≈ 20 min</span></span><h4><a class="ext" href="https://ielts.idp.com/diagnostic-tool-preparation" target="_blank" rel="noopener">English self-assessment</a></h4><p>A mini mock of Listening and Reading. You say why you need IELTS and get Academic or General Training questions, an instant score, feedback and study suggestions.</p><p class="small muted">Best for: checking readiness and finding gaps fast.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="famil"><span class="meta"><span>Full mock</span><span>≈ 2 h 30</span></span><h4><a class="ext" href="https://ielts.idp.com/singapore/prepare/ielts-familiarisation-tests" target="_blank" rel="noopener">Official familiarisation test</a></h4><p>A complete online Academic practice test of Listening, Reading and Writing in the real computer interface. Untimed unless you time yourself.</p><p class="small muted">Best for: learning the screens before test day.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="practice"><span class="meta"><span>Practice tests</span><span>All skills</span></span><h4><a class="ext" href="https://ielts.idp.com/prepare/all-test-types/all-skills/practice-test" target="_blank" rel="noopener">Free practice tests with answers</a></h4><p>Paper and computer versions for all four skills, Academic and General Training, with answer keys and model answers to compare against.</p><p class="small muted">Best for: timed practice under real conditions.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="cambridge"><span class="meta"><span>Sample test</span><span>Auto-marked</span></span><h4><a class="ext" href="https://ielts.idp.com/ielts-prep-hub" target="_blank" rel="noopener">Cambridge and IDP sample test</a></h4><p>Authentic material from the test's co-owners, marked automatically with AI, giving an indicative band score. Open it from the “Try now” banner on the Prepare Hub.</p><p class="small muted">Best for: a band estimate from official material.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="library"><span class="meta"><span>Library</span><span>Searchable</span></span><h4><a class="ext" href="https://ielts.idp.com/prepare" target="_blank" rel="noopener">Preparation library</a></h4><p>Articles, videos, podcasts and practice tests you can filter by skill, topic and target band: grammar guides, sample answers, question-type walkthroughs.</p><p class="small muted">Best for: fixing one weak question type.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="wvideos"><span class="meta"><span>Video series</span><span>7 × ≈ 5 min</span></span><h4><a class="ext" href="https://ielts.idp.com/prepare/all-test-types/writing" target="_blank" rel="noopener">How your Writing is marked</a></h4><p>Explains the Writing band descriptors in plain language, with sample responses at different band levels.</p><p class="small muted">Best for: anyone stuck at Writing 6 or 6.5.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="scores"><span class="meta"><span>Scoring</span><span>Reference</span></span><h4><a class="ext" href="https://ielts.idp.com/singapore/results/scores" target="_blank" rel="noopener">Band scores and descriptors</a></h4><p>How one mark per Listening and Reading answer becomes a band, and the criteria examiners use for Writing and Speaking. IDP also has an <a class="ext" href="https://ielts.idp.com/singapore/results/how-ielts-is-marked/band-score-calculator" target="_blank" rel="noopener">official band calculator</a>.</p><p class="small muted">Best for: using as a self-marking checklist.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="vodcast"><span class="meta"><span>Video podcast</span><span>10 × 20–30 min</span></span><h4><a class="ext" href="https://ielts.idp.com/prepare" target="_blank" rel="noopener">IELTS Prepare by IDP</a></h4><p>Each episode interviews an IELTS expert: choosing a test, structure, scoring, preparation, test day and using your results. Episode 5 is on Listening.</p><p class="small muted">Best for: revising on the commute.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="masterclass"><span class="meta"><span>Webinar</span><span>90 min · free</span></span><h4><a class="ext" href="https://ielts.idp.com/singapore/prepare/masterclass" target="_blank" rel="noopener">IELTS Masterclass</a></h4><p>Live or recorded session with an IELTS expert on format, scoring, question strategies and common mistakes, with Q&amp;A at the end. Some centres run them in person.</p><p class="small muted">Best for: first-timers who like a class.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="community"><span class="meta"><span>Q&amp;A</span><span>Expert answers</span></span><h4><a class="ext" href="https://ielts.idp.com/ielts-community" target="_blank" rel="noopener">IELTS Community by IDP</a></h4><p>A searchable bank of questions answered by IELTS experts, from essay types to matching headings. A selection is summarised below.</p><p class="small muted">Best for: one specific question.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="e2"><span class="meta"><span>Course</span><span>14-day free trial</span></span><h4><a class="ext" href="https://ielts.idp.com/ielts-prep-hub" target="_blank" rel="noopener">E2 Test Prep</a></h4><p>An IDP-approved platform with a score estimator, a personalised plan, video lessons and live classes. The paid upgrade adds expert feedback on Writing and Speaking. Reach it from the Prepare Hub banner or the app.</p><p class="small muted">Best for: structured learners aiming for 7+.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="app"><span class="meta"><span>Mobile</span><span>Free</span></span><h4><a class="ext" href="https://ielts.idp.com/singapore/lp/ielts-by-idp-app" target="_blank" rel="noopener">IELTS by IDP app</a></h4><p>Book, prepare and see results in one place. Only the app has the quiz section: flashcards, multiple choice and matching games for grammar and vocabulary.</p><p class="small muted">Best for: short sessions on the go.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="firsttime"><span class="meta"><span>Guide</span><span>9 steps</span></span><h4><a class="ext" href="https://ielts.idp.com/prepare/article-taking-ielts-for-the-first-time-heres-how-to-start-your-test-preparation" target="_blank" rel="noopener">First-time test taker guide</a></h4><p>From choosing a test and finding your required score to booking, test day and results. Pairs with the <a class="ext" href="https://ielts.idp.com/lp/new-to-ielts-step-by-step-preparation" target="_blank" rel="noopener">step-by-step guide</a>.</p><p class="small muted">Best for: understanding the whole journey.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+      <div class="res" data-res="wop"><span class="meta"><span>Guide</span><span>Test format</span></span><h4><a class="ext" href="https://ielts.idp.com/prepare/article-how-to-prepare-for-writing-on-paper" target="_blank" rel="noopener">Writing on paper guide</a></h4><p>How the computer test with a handwritten Writing paper works, with a short tutorial video. Summarised in the <a href="#writing">Writing</a> section here.</p><p class="small muted">Best for: anyone who prefers handwriting.</p><label class="task"><input type="checkbox"><span>Used it</span></label></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Practice by skill</h2>
+    <div class="grid g4">
+      <div class="cell"><span class="k">Listening</span><p>Eight paper tests and a computer test, part-by-part expert videos, question-type articles.</p><a class="ext small" href="https://ielts.idp.com/prepare/all-test-types/listening" target="_blank" rel="noopener">Listening hub</a></div>
+      <div class="cell"><span class="k">Reading</span><p>Academic and General Training tests, TFNG and matching-headings guides, band-7 masterclass.</p><a class="ext small" href="https://ielts.idp.com/prepare/all-test-types/reading" target="_blank" rel="noopener">Reading hub</a></div>
+      <div class="cell"><span class="k">Writing</span><p>Task 1 and Task 2 sample questions, model answers, marking videos, Writing on paper tests.</p><a class="ext small" href="https://ielts.idp.com/prepare/all-test-types/writing" target="_blank" rel="noopener">Writing hub</a></div>
+      <div class="cell"><span class="k">Speaking</span><p>Sample questions for all three parts and the Speaking test video series.</p><a class="ext small" href="https://ielts.idp.com/prepare/all-test-types/speaking" target="_blank" rel="noopener">Speaking hub</a></div>
+    </div>
+    <p class="small muted">Module-specific pages: <a class="ext" href="https://ielts.idp.com/prepare/academic-and-ukvi" target="_blank" rel="noopener">Academic</a> · <a class="ext" href="https://ielts.idp.com/prepare/general-training-and-ukvi" target="_blank" rel="noopener">General Training</a></p>
+  </div>
+
+  <div class="block">
+    <h2>Which resource fits you</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>If you are…</th><th>Start with</th></tr></thead>
+        <tbody>
+          <tr><td>Taking IELTS for the first time</td><td>Self-assessment, then the familiarisation test, then the masterclass or video podcast, then the band descriptors</td></tr>
+          <tr><td>Short on time</td><td>The app and the self-assessment</td></tr>
+          <tr><td>Aiming for band 7 or higher</td><td>Preparation library, band descriptors, E2 Test Prep</td></tr>
+          <tr><td>Retaking to raise a score</td><td>Writing marking videos, preparation library, band descriptors</td></tr>
+          <tr><td>A listener or watcher</td><td>Video podcast and the Writing marking videos</td></tr>
+          <tr><td>Holding one specific question</td><td>IELTS Community, or the masterclass Q&amp;A</td></tr>
+          <tr><td>Not sure where to begin</td><td>The self-assessment, then follow its recommendations</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Three ways to take the test</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Option</th><th>Listening &amp; Reading</th><th>Writing</th><th>Speaking</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><strong>IELTS on computer</strong></td><td>On screen at a centre</td><td>Typed</td><td>Face to face</td><td>Academic and General Training, 100+ countries</td></tr>
+          <tr><td><strong>On computer, Writing on paper</strong></td><td>On screen at a centre</td><td>Handwritten, prompts on screen</td><td>Face to face</td><td>Selected centres; not for UKVI</td></tr>
+          <tr><td><strong>IELTS Online</strong></td><td>From home, webcam</td><td>Typed</td><td>Live video call</td><td>Academic only; not accepted for visas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">IELTS for UKVI is always taken in person at a UKVI centre. Required scores are set by each university or authority, not by IELTS: <a class="ext" href="https://ielts.idp.com/singapore/about/who-accepts-ielts/organisations-that-accept-ielts" target="_blank" rel="noopener">check who accepts IELTS</a>.</p>
+  </div>
+
+  <div class="block">
+    <h2>Expert answers, in short</h2>
+    <p class="muted small">Summaries of recent answers from IELTS experts in the IDP community. Follow the link for the full answer.</p>
+    <div class="qt-list">
+      <details class="qt"><summary>Can I look at my notes during Speaking Part 2?<span class="hint">Speaking</span></summary><div class="qt-body"><p>Yes, you can glance at the notes from your minute of preparation while you talk. Write keywords or short phrases so a quick look is enough and you keep talking naturally.</p><a class="ext small" href="https://ielts.idp.com/ielts-community?questionid=595585" target="_blank" rel="noopener">Full answer</a></div></details>
+      <details class="qt"><summary>What goes in an essay introduction?<span class="hint">Writing</span></summary><div class="qt-body"><p>A general statement on the topic, a sentence or two narrowing to the exact question, then your position. Paraphrase rather than repeat the question: it shows you understood the task and have range.</p><a class="ext small" href="https://ielts.idp.com/ielts-community?questionid=595583" target="_blank" rel="noopener">Full answer</a></div></details>
+      <details class="qt"><summary>How do I avoid repeating vocabulary?<span class="hint">Writing &amp; Speaking</span></summary><div class="qt-body"><p>Brainstorm synonyms for the question's keywords before writing, use more precise nouns than “people”, and change word forms or sentence structure. Practise it in <a href="#vocabulary">Vocabulary &amp; grammar</a>.</p><a class="ext small" href="https://ielts.idp.com/ielts-community?questionid=595582" target="_blank" rel="noopener">Full answer</a></div></details>
+      <details class="qt"><summary>Is handwritten Writing marked differently?<span class="hint">Writing on paper</span></summary><div class="qt-body"><p>No. Typed or handwritten, certified examiners mark with the same band descriptors: Task Achievement or Response, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy.</p><a class="ext small" href="https://ielts.idp.com/ielts-community?questionid=586560" target="_blank" rel="noopener">Full answer</a></div></details>
+      <details class="qt"><summary>The most important advice for a first-timer?<span class="hint">Test day</span></summary><div class="qt-body"><p>Be prepared logistically: know where the centre is and how to get there, leave extra time, and visit beforehand if you can. And know the format well, so your attention goes on your English rather than the procedure.</p><a class="ext small" href="https://ielts.idp.com/ielts-community?questionid=595588" target="_blank" rel="noopener">Full answer</a></div></details>
+      <details class="qt"><summary>Can I use my passport to sit IELTS abroad?<span class="hint">ID</span></summary><div class="qt-body"><p>Yes. A valid passport is accepted as ID in every country where IELTS is offered.</p><a class="ext small" href="https://ielts.idp.com/ielts-community?questionid=595587" target="_blank" rel="noopener">Full answer</a></div></details>
+      <details class="qt"><summary>Where are official mock tests?<span class="hint">Practice</span></summary><div class="qt-body"><p>In the Prepare Hub under the Prepare tab. Because IDP co-owns IELTS, its practice tests follow the official format.</p><a class="ext small" href="https://ielts.idp.com/ielts-community?questionid=595586" target="_blank" rel="noopener">Full answer</a></div></details>
+      <details class="qt"><summary>What happens at a One Skill Retake?<span class="hint">After results</span></summary><div class="qt-body"><p>Almost the same as the first time: bring the same ID, store your belongings, register again, then sit only the skill you booked (60 minutes for Reading or Writing, 30 for Listening). A Speaking retake runs like the original Speaking test.</p><a class="ext small" href="https://ielts.idp.com/ielts-community?questionid=595589" target="_blank" rel="noopener">Full answer</a></div></details>
+      <details class="qt"><summary>What preparation comes with booking through IDP?<span class="hint">Courses</span></summary><div class="qt-body"><p>Free 90-minute masterclasses online or in person, plus access to an online preparation course developed by Macquarie University when you book with IDP, on top of the free tests, videos, podcasts, quizzes and self-assessment.</p><a class="ext small" href="https://ielts.idp.com/ielts-community?questionid=595584" target="_blank" rel="noopener">Full answer</a></div></details>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= TEST DAY ======================= -->
 <section class="view" data-view="test-day" hidden>
   <header class="head">
@@ -1225,14 +1373,15 @@ mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
   <div class="block">
     <h2>After the test</h2>
     <ul class="clean">
-      <li><strong>Results:</strong> usually within a few days for the computer-delivered test, and 13 days after the paper-based test.</li>
-      <li><strong>Unhappy with a score?</strong> You can request a remark (an Enquiry on Results) within six weeks. Some centres also offer a One Skill Retake.</li>
+      <li><strong>Results:</strong> within 1 to 5 days for the computer-delivered test (including Writing on paper), and 13 days after the paper-based test. <a class="ext" href="https://ielts.idp.com/results/check-your-result" target="_blank" rel="noopener">Check results online</a></li>
+      <li><strong>Unhappy with a score?</strong> You can <a class="ext" href="https://ielts.idp.com/singapore/results/request-remark" target="_blank" rel="noopener">request a remark</a> (an Enquiry on Results) within six weeks, or book a <a class="ext" href="https://ielts.idp.com/singapore/about/ielts-one-skill-retake" target="_blank" rel="noopener">One Skill Retake</a> of just the paper you need to improve. Bring the same ID as for your full test.</li>
     </ul>
+    <div class="official"><span class="tag">From IDP</span><a class="ext" href="https://ielts.idp.com/singapore/about/test-day/what-to-bring" target="_blank" rel="noopener">Test-day checklist</a><a class="ext" href="https://ielts.idp.com/singapore/about/test-day" target="_blank" rel="noopener">Test-day tips</a><a class="ext" href="https://ielts.idp.com/singapore/test-dates" target="_blank" rel="noopener">Test dates and centres</a><span class="small muted">Once inside the test room you can't talk to other candidates. Raise your hand if you need the invigilator.</span></div>
   </div>
 </section>
 
 <footer class="foot">
-  <p>Independent revision page with original practice material. Not affiliated with or endorsed by IELTS, the British Council, IDP or Cambridge University Press &amp; Assessment. Check official rules with your test centre.</p>
+  <p>Links marked ↗ open official IDP IELTS pages; their content is summarised here in our own words. Independent revision page with original practice material. Not affiliated with or endorsed by IELTS, the British Council, IDP or Cambridge University Press &amp; Assessment. Check official rules with your test centre.</p>
 </footer>
 </main>
 </div>
@@ -1247,17 +1396,17 @@ DATA.plan = [
     ["Read the overview and the four paper summaries", "#overview"],
     ["Take the 25-question mock quiz", "#mock"],
     ["Do the timed practice passage in 20 minutes", "#practice"],
-    ["Note your weakest skill and your target band", "#overview"] ] },
+    ["IDP's 20-minute self-assessment: note your weakest skill", "https://ielts.idp.com/diagnostic-tool-preparation"] ] },
   { focus: "Listening", tasks: [
     ["Learn the answer rules and the four parts", "#listening"],
     ["Dictation drill: both modes, 20 items", "#dictation"],
     ["Spot-the-distractor drill", "#distractors"],
-    ["Mock Test 3: Listening in practice mode, then study the transcript", "#exam-3"] ] },
+    ["Mock Test 3 Listening (or an official IDP test from Official resources), then study the transcript", "#exam-3"] ] },
   { focus: "Reading", tasks: [
     ["Read all question-type guides", "#reading"],
     ["True / False / Not Given drill: score 8 out of 8", "#tfngTrainer"],
     ["Redo the practice passage and check every wrong answer", "#practice"],
-    ["Mock Test 3: Reading in 60 minutes, then review the evidence", "#exam-3"] ] },
+    ["Mock Test 3 Reading in 60 minutes (or an official IDP test), then review the evidence", "#exam-3"] ] },
   { focus: "Writing", tasks: [
     ["Study the Task 1 structure and the model answer", "#writing"],
     ["Write one Task 1 in 20 minutes in the studio", "#studio"],
@@ -1269,8 +1418,8 @@ DATA.plan = [
     ["Answer the Part 3 questions with answer, reason, example", "#part2"],
     ["Flashcards: two topics, plus the errors table", "#vocabulary"] ] },
   { focus: "Full mock, then rest", tasks: [
-    ["Morning: Mock Test 1 Listening, Reading and Writing back to back", "#exam-1"],
-    ["Afternoon: Mock Test 1 Speaking, then review every wrong answer", "#exam-1"],
+    ["Morning: Mock Test 2 Listening and Reading, timed, then review the mistakes", "#exam-2"],
+    ["Afternoon: click through IDP's official familiarisation test so the real screens look familiar", "https://ielts.idp.com/singapore/prepare/ielts-familiarisation-tests"],
     ["Pack your bag and confirm the venue and times", "#test-day"],
     ["Early night. You've done the work.", "#test-day"] ] }
 ];
@@ -1670,7 +1819,7 @@ function makeTimer(root, seconds, opts = {}) {
 }
 
 /* ===================== ROUTING ===================== */
-const VIEWS = ["overview", "listening", "reading", "writing", "speaking", "exams", "vocabulary", "mock", "test-day"];
+const VIEWS = ["overview", "listening", "reading", "writing", "speaking", "exams", "vocabulary", "mock", "resources", "test-day"];
 const ANCHORS = { dictation: "listening", distractors: "listening", tfngTrainer: "reading", practice: "reading", studio: "writing", part1: "speaking", part2: "speaking" };
 function route() {
   const h = (location.hash || "").replace("#", "");
@@ -1761,7 +1910,7 @@ function renderPlan() {
     li.innerHTML = '<div class="day-head"><span class="day-date">' + esc(shortDate(d)) + (d.getTime() === today.getTime() ? " · today" : "") + '</span><span class="day-prog">' + n + "/" + day.tasks.length + "</span></div><h3>" + esc(day.focus) + "</h3>" +
       day.tasks.map((t, j) => {
         const id = "pt-" + i + "-" + j, on = !!planDone[i + "-" + j];
-        return '<label class="task' + (on ? " done" : "") + '" for="' + id + '"><input type="checkbox" id="' + id + '" data-k="' + i + "-" + j + '"' + (on ? " checked" : "") + '><span>' + esc(t[0]) + ' <a href="' + t[1] + '" class="small">Go</a></span></label>';
+        return '<label class="task' + (on ? " done" : "") + '" for="' + id + '"><input type="checkbox" id="' + id + '" data-k="' + i + "-" + j + '"' + (on ? " checked" : "") + '><span>' + esc(t[0]) + ' <a href="' + t[1] + '" class="small' + (t[1].startsWith("http") ? ' ext" target="_blank" rel="noopener' : '') + '">Go</a></span></label>';
       }).join("");
     ol.appendChild(li);
   });
@@ -2212,6 +2361,20 @@ function renderChecks(id, items, key) {
   }));
 }
 
+/* ===================== OFFICIAL RESOURCES ===================== */
+function renderRes() {
+  const st = store.get("res", {}), cards = $$("#resGrid .res");
+  let n = 0;
+  cards.forEach(c => { const on = !!st[c.dataset.res]; c.classList.toggle("done", on); $("input", c).checked = on; if (on) n++; });
+  $("#resScore").innerHTML = "<b>" + n + "</b> of " + cards.length + " used";
+}
+$("#resGrid").addEventListener("change", e => {
+  const c = e.target.closest(".res"); if (!c) return;
+  const st = store.get("res", {});
+  if (e.target.checked) st[c.dataset.res] = 1; else delete st[c.dataset.res];
+  store.set("res", st); renderRes();
+});
+
 /* ===================== BOOT ===================== */
 function start() {
   app.dataset.module = module;
@@ -2227,6 +2390,7 @@ function start() {
   buildDeck(false); renderColloc();
   renderQuiz();
   renderChecks("#tdNight", DATA.night, "night"); renderChecks("#tdBag", DATA.bag, "bag");
+  renderRes();
   route();
   setInterval(renderCountdown, 60000);
 }
