@@ -27,6 +27,9 @@
   --bad-soft: #FBE7DA;
   --hl: #FFF0A6;
   --on-accent: #FFFFFF;
+  --hl2: #CBE3FA;
+  --s4: #3B7A62;
+  --s5: #7E8590;
   --s1: #AE2239;
   --s2: #2D5E8E;
   --s3: #B07D12;
@@ -39,7 +42,7 @@
     --paper: #101418; --sheet: #182028; --ink: #E5E9E3; --graphite: #9AA4AE; --rule: #2A333C;
     --carmine: #EF6A7F; --carmine-soft: #3A1C24; --carmine-ink: #F6A5B2;
     --ok: #52C28C; --ok-soft: #12301F; --bad: #F39459; --bad-soft: #3A2215; --hl: #4D4313; --on-accent: #101418;
-    --s1: #EF6A7F; --s2: #7AAEE0; --s3: #E2B550;
+    --s1: #EF6A7F; --s2: #7AAEE0; --s3: #E2B550; --s4: #6CC2A4; --s5: #A9AFB8; --hl2: #1E3A57;
     color-scheme: dark;
   }
 }
@@ -47,7 +50,7 @@
   --paper: #101418; --sheet: #182028; --ink: #E5E9E3; --graphite: #9AA4AE; --rule: #2A333C;
   --carmine: #EF6A7F; --carmine-soft: #3A1C24; --carmine-ink: #F6A5B2;
   --ok: #52C28C; --ok-soft: #12301F; --bad: #F39459; --bad-soft: #3A2215; --hl: #4D4313; --on-accent: #101418;
-  --s1: #EF6A7F; --s2: #7AAEE0; --s3: #E2B550;
+  --s1: #EF6A7F; --s2: #7AAEE0; --s3: #E2B550; --s4: #6CC2A4; --s5: #A9AFB8; --hl2: #1E3A57;
   color-scheme: dark;
 }
 
@@ -408,6 +411,94 @@ details.qt .qt-body dd { margin: 0; }
 
 footer.foot { font-size: 13px; color: var(--graphite); border-top: 1px solid var(--rule); padding-top: 20px; }
 
+
+/* ---------- Mock exams ---------- */
+.exam-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { .exam-cards { grid-template-columns: minmax(0, 1fr); } }
+.exam-card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.exam-card h3 { font-size: 30px; line-height: 1; }
+.exam-card .btn { align-self: flex-start; margin-top: auto; }
+.exam-status { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-family: var(--f-mono); font-size: 12.5px; color: var(--graphite); }
+.band-pill { font-family: var(--f-mono); font-size: 12px; background: var(--ink); color: var(--paper); padding: 2px 10px; border-radius: 999px; }
+.runner-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.runner-head .back { text-decoration: none; }
+.sec-tabs { align-self: flex-start; }
+.sec-tabs .tick { color: inherit; opacity: .8; }
+.sec-body { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.player { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 6px; }
+.pl-status { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.pl-status .clock { font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-steps { display: flex; gap: 3px; }
+.pl-steps span { flex: 1; height: 5px; border-radius: 2px; background: var(--rule); }
+.pl-steps span.done { background: var(--ok); }
+.pl-steps span.now { background: var(--carmine); }
+.result-big { font-family: var(--f-display); font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.result-big small { font-size: 18px; font-weight: 600; color: var(--graphite); }
+.field.inline-field { flex-direction: row; align-items: center; gap: 8px; }
+.navgrid { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; }
+@media (max-width: 760px) { .navgrid { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+.navgrid button { min-height: 30px; font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 3px; cursor: pointer; padding: 0; font-variant-numeric: tabular-nums; }
+.navgrid button.done { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.navgrid button.ok { background: var(--ok); border-color: var(--ok); color: var(--on-accent); }
+.navgrid button.no { background: var(--bad); border-color: var(--bad); color: var(--on-accent); }
+.nav-cap { margin-top: -20px; }
+.part-block { display: flex; flex-direction: column; gap: 22px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.form-lines { display: flex; flex-direction: column; gap: 4px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 18px; }
+.fl-title { font-family: var(--f-display); font-size: 17px; margin: 0; }
+.fl-h { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--carmine); margin: 10px 0 0; font-weight: 500; }
+.fline { line-height: 2.5; }
+.fline.bul::before { content: "–"; color: var(--carmine); margin-right: 8px; }
+.fl-arrow { text-align: center; color: var(--carmine); line-height: 1.2; font-size: 18px; }
+.ans.inline { display: inline-flex; vertical-align: middle; width: 13em; max-width: 100%; min-height: 34px; line-height: 1.3; }
+.ans.inline.sel { width: 6.5em; }
+.ans.sel { width: 8.5em; }
+.key { font-family: var(--f-mono); font-size: 12.5px; color: var(--ok); margin-left: 8px; font-weight: 600; }
+.q-table td { vertical-align: middle; line-height: 2.4; }
+.qn { font-family: var(--f-mono); font-size: 13px; font-weight: 600; color: var(--carmine); margin-right: 10px; }
+.mc-opts { display: flex; flex-direction: column; gap: 6px; }
+.mc-opts .opt { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: baseline; width: 100%; }
+.mc-opts .opt b { font-family: var(--f-mono); color: var(--carmine); }
+.opt[aria-pressed="true"] { border-color: var(--ink); background: var(--carmine-soft); box-shadow: inset 0 0 0 1px var(--ink); }
+.match-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; }
+.match-line .explain, .match-line .key { grid-column: 1 / -1; margin-left: 0; }
+@media (max-width: 520px) { .match-line { grid-template-columns: minmax(0, 1fr); } }
+.optbox { background: var(--paper); border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.optbox .heading-list { padding: 0; background: transparent; }
+.plan-box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }
+.plan-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+mark.ev { background: var(--hl); color: inherit; padding: 0 2px; border-radius: 2px; }
+mark.ev sup { font-family: var(--f-mono); font-size: 10px; color: var(--carmine); font-weight: 600; margin-right: 2px; }
+mark.hl { background: var(--hl2); color: inherit; border-radius: 2px; }
+.passage.hl-on { cursor: text; }
+.passage p.np { display: block; }
+@media (min-width: 1001px) { .pass-pane .passage { top: 76px; max-height: calc(100vh - 100px); } }
+.flash-hl { animation: flashhl 1.6s ease; }
+@keyframes flashhl { 0%, 60% { box-shadow: 0 0 0 4px var(--carmine); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.transcript-box { background: var(--paper); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.transcript-box b, details.no-audio b { font-family: var(--f-mono); font-size: 12px; color: var(--carmine); text-transform: uppercase; letter-spacing: .04em; margin-right: 8px; font-weight: 600; }
+.ev-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip.c-ok { border-color: var(--ok); }
+.chip.c-no { border-color: var(--bad); }
+.linkish { background: none; border: 0; padding: 0; color: var(--carmine-ink); text-decoration: underline; cursor: pointer; font: inherit; }
+.rv-ok { color: var(--ok); font-weight: 600; }
+.rv-no { color: var(--bad); font-weight: 600; }
+.rbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+@media (min-width: 901px) { .rbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); padding-block: 10px; } }
+.hl-bar { gap: 8px; }
+.sp-answers { display: flex; flex-direction: column; gap: 10px; }
+.sp-ans { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.transcript.live { font-style: italic; }
+.sprint { background: var(--ink); color: var(--paper); border-radius: 6px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+.sprint .eyebrow { color: var(--hl); }
+.sprint h2 { color: var(--paper); }
+.sprint ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; max-width: 72ch; }
+.sprint ol li::marker { color: var(--hl); font-family: var(--f-mono); }
+.sprint .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.sprint .btn:hover { background: var(--carmine); color: var(--on-accent); border-color: var(--carmine); }
+.sprint .btn.ghost { background: transparent; color: var(--paper); border-color: var(--graphite); }
+.nav a.hot .n { color: var(--paper); background: var(--carmine); border-radius: 3px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .flash-hl { animation: none; outline: 3px solid var(--carmine); } }
+
 [data-module="academic"] .only-gt { display: none !important; }
 [data-module="gt"] .only-ac { display: none !important; }
 </style>
@@ -427,8 +518,9 @@ footer.foot { font-size: 13px; color: var(--graphite); border-top: 1px solid var
     <a href="#writing"><span class="n">3</span><span>Writing</span><span class="t">60 min</span></a>
     <a href="#speaking"><span class="n">4</span><span>Speaking</span><span class="t">11–14</span></a>
     <div class="sep" role="presentation"></div>
+    <a href="#exams" class="hot"><span class="n">M</span><span>Mock exams</span><span class="t">3 full</span></a>
     <a href="#vocabulary"><span class="n">Aa</span><span>Vocabulary &amp; grammar</span><span class="t"></span></a>
-    <a href="#mock"><span class="n">?</span><span>Mock quiz</span><span class="t">25 Qs</span></a>
+    <a href="#mock"><span class="n">?</span><span>Rules quiz</span><span class="t">25 Qs</span></a>
     <a href="#test-day"><span class="n">✓</span><span>Test day</span><span class="t"></span></a>
   </nav>
   <div class="mini-cd"><strong id="miniCd">6</strong><span id="miniCdLabel">days to test day</span></div>
@@ -456,7 +548,10 @@ footer.foot { font-size: 13px; color: var(--graphite); border-top: 1px solid var
         </div>
       </div>
     </div>
+    <div class="row"><a class="btn" href="#exams">Sit a full mock test</a><span class="small muted">3 complete tests: Listening read aloud, automatic marking, band scores.</span></div>
   </header>
+
+  <section class="sprint" id="sprint" hidden></section>
 
   <div class="block">
     <div class="head"><span class="eyebrow">The test at a glance</span><h2>Three papers in one sitting, then Speaking</h2></div>
@@ -1051,11 +1146,36 @@ footer.foot { font-size: 13px; color: var(--graphite); border-top: 1px solid var
   </div>
 </section>
 
+<!-- ======================= MOCK EXAMS ======================= -->
+<section class="view" data-view="exams" hidden>
+  <div id="examsIndex" class="block" style="gap: 48px">
+    <header class="head">
+      <span class="eyebrow">Full practice tests · original material</span>
+      <h1>Mock exams</h1>
+      <p class="lede">Three complete Academic tests, 80 marked questions each plus Writing and Speaking. Listening is read aloud with a different voice for each speaker. Listening and Reading are marked automatically, with the evidence for every answer highlighted. Writing and Speaking come with checklists and band descriptions so you can score yourself.</p>
+    </header>
+    <div class="exam-cards" id="examCards"></div>
+    <div class="block">
+      <h2>How to sit a mock</h2>
+      <ol class="clean">
+        <li><strong>Do Listening, Reading and Writing in one sitting</strong>, in that order, without breaks: about 2 hours 40 minutes, like the real test.</li>
+        <li><strong>Listening in exam mode plays each part once</strong>, with time to read the questions first. Use headphones and answer as you listen.</li>
+        <li><strong>Start the 60-minute Reading timer</strong> and write answers as you go. When it reaches zero, your answers are marked.</li>
+        <li><strong>Writing has one 60-minute timer for both tasks.</strong> Afterwards, compare your answers with the checklist and band descriptions.</li>
+        <li><strong>Speaking can be done separately</strong>, as in the real test. The examiner's questions are read aloud, and you answer out loud against a timer.</li>
+        <li><strong>Review is where you improve.</strong> For every wrong answer, open the highlighted evidence and decide why you missed it: paraphrase, distractor, word limit or spelling.</li>
+      </ol>
+    </div>
+    <div class="block"><h2>Results history</h2><div id="examHistory"></div></div>
+  </div>
+  <div id="examRunner" class="block" style="gap: 28px" hidden></div>
+</section>
+
 <!-- ======================= MOCK ======================= -->
 <section class="view" data-view="mock" hidden>
   <header class="head">
     <span class="eyebrow">Self-test · 25 questions</span>
-    <h1>Mock quiz</h1>
+    <h1>Rules quiz</h1>
     <p class="lede">Test rules, scoring, question strategy and accuracy, mixed together. Each answer comes with an explanation. Aim for 22 or more.</p>
   </header>
   <div class="card" id="quiz">
@@ -1117,6 +1237,7 @@ footer.foot { font-size: 13px; color: var(--graphite); border-top: 1px solid var
 </main>
 </div>
 
+<script src="mocks-data.js"></script>
 <script>
 /* ===================== DATA ===================== */
 const DATA = {};
@@ -1131,12 +1252,12 @@ DATA.plan = [
     ["Learn the answer rules and the four parts", "#listening"],
     ["Dictation drill: both modes, 20 items", "#dictation"],
     ["Spot-the-distractor drill", "#distractors"],
-    ["One full official practice Listening test, then read the transcript", "#listening"] ] },
+    ["Mock Test 3: Listening in practice mode, then study the transcript", "#exam-3"] ] },
   { focus: "Reading", tasks: [
     ["Read all question-type guides", "#reading"],
     ["True / False / Not Given drill: score 8 out of 8", "#tfngTrainer"],
     ["Redo the practice passage and check every wrong answer", "#practice"],
-    ["One full Reading test in 60 minutes, answers written as you go", "#reading"] ] },
+    ["Mock Test 3: Reading in 60 minutes, then review the evidence", "#exam-3"] ] },
   { focus: "Writing", tasks: [
     ["Study the Task 1 structure and the model answer", "#writing"],
     ["Write one Task 1 in 20 minutes in the studio", "#studio"],
@@ -1148,8 +1269,8 @@ DATA.plan = [
     ["Answer the Part 3 questions with answer, reason, example", "#part2"],
     ["Flashcards: two topics, plus the errors table", "#vocabulary"] ] },
   { focus: "Full mock, then rest", tasks: [
-    ["Morning: Listening, Reading and Writing back to back (2 h 40)", "#overview"],
-    ["Afternoon: review mistakes only, no new material", "#mock"],
+    ["Morning: Mock Test 1 Listening, Reading and Writing back to back", "#exam-1"],
+    ["Afternoon: Mock Test 1 Speaking, then review every wrong answer", "#exam-1"],
     ["Pack your bag and confirm the venue and times", "#test-day"],
     ["Early night. You've done the work.", "#test-day"] ] }
 ];
@@ -1549,16 +1670,17 @@ function makeTimer(root, seconds, opts = {}) {
 }
 
 /* ===================== ROUTING ===================== */
-const VIEWS = ["overview", "listening", "reading", "writing", "speaking", "vocabulary", "mock", "test-day"];
+const VIEWS = ["overview", "listening", "reading", "writing", "speaking", "exams", "vocabulary", "mock", "test-day"];
 const ANCHORS = { dictation: "listening", distractors: "listening", tfngTrainer: "reading", practice: "reading", studio: "writing", part1: "speaking", part2: "speaking" };
 function route() {
   const h = (location.hash || "").replace("#", "");
-  const view = VIEWS.includes(h) ? h : (ANCHORS[h] || "overview");
+  const view = VIEWS.includes(h) ? h : /^exam-\d+$/.test(h) ? "exams" : (ANCHORS[h] || "overview");
   $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
   $$(".nav a").forEach(a => {
     const target = a.getAttribute("href").slice(1);
     if (target === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  if (view === "exams") MockUI.route(h); else MockUI.leave();
   const cur = $('.nav a[aria-current="page"]');
   if (cur && window.matchMedia("(max-width: 900px)").matches) cur.scrollIntoView({ inline: "center", block: "nearest" });
   if (ANCHORS[h]) {
@@ -1598,12 +1720,27 @@ function renderCountdown() {
   $("#examDateLabel").textContent = "Test day · " + longDate(ex);
   $("#tdLabel").textContent = longDate(ex);
   const num = $("#cdNum"), unit = $("#cdUnit"), small = $("#cdSmall");
-  if (diff > 1) { num.textContent = diff; unit.textContent = "days to go"; small.textContent = diff <= 7 ? "Follow the plan below: one skill a day, then a full mock." : "Plenty of time. Start with the mock quiz to find your weak spot."; }
+  if (diff > 1) { num.textContent = diff; unit.textContent = "days to go"; small.textContent = diff <= 3 ? "Final stretch: full mock tests now. See the sprint plan below." : diff <= 7 ? "Follow the plan below: one skill a day, then a full mock." : "Plenty of time. Start with the mock quiz to find your weak spot."; }
   else if (diff === 1) { num.textContent = "1"; unit.textContent = "day to go"; small.textContent = "Tomorrow. Light review, pack your bag, sleep early."; }
   else if (diff === 0) { num.textContent = "0"; unit.textContent = "Test day is today"; small.textContent = "Breathe. Read ahead, watch the clock, extend your answers."; }
   else { num.textContent = "✓"; unit.textContent = "Test date has passed"; small.textContent = "Set your next test date above to restart the plan."; }
   $("#miniCd").textContent = diff >= 0 ? diff : "✓";
   $("#miniCdLabel").textContent = diff === 1 ? "day to test day" : diff === 0 ? "test day is today" : diff < 0 ? "test date passed" : "days to test day";
+  renderSprint(diff);
+}
+function renderSprint(diff) {
+  const el = $("#sprint"); if (!el) return;
+  const plans = {
+    3: ["Three days left", ["Today: Mock Test 3 Listening and Reading under timed conditions, then review the evidence for every wrong answer.", "Tomorrow: Mock Test 1 in full, Listening, Reading and Writing back to back, then Speaking.", "The day before: Mock Test 2 Listening and Reading in the morning, light review in the afternoon, early night."], [["#exam-3", "Open Mock Test 3"], ["#exams", "All mock tests"]]],
+    2: ["Two days left: final sprint", ["Today: Mock Test 1 in full under exam conditions. Listening, Reading and Writing back to back (about 2 h 40), then the Speaking simulation.", "Mark it, then review every wrong answer with the highlighted evidence. Note your three most common mistake types.", "Tomorrow morning: Mock Test 2 Listening and Reading only. Afternoon: review, phrase bank, errors table. No new material in the evening."], [["#exam-1", "Start Mock Test 1"], ["#exam-2", "Mock Test 2"]]],
+    1: ["Tomorrow is test day", ["Morning: Mock Test 2 Listening and Reading only, timed.", "Afternoon: review the mistakes, reread the Writing structures and the Speaking phrase bank.", "Evening: pack your bag, check the venue and time, and sleep early. No new material."], [["#exam-2", "Start Mock Test 2"], ["#test-day", "Test-day checklist"]]],
+    0: ["Test day", ["No mocks today. Eat breakfast, take your ID, and arrive early.", "Read ahead in Listening, watch the clock in Reading, plan both Writing tasks, extend your Speaking answers."], [["#test-day", "Last-minute reminders"]]]
+  };
+  const p = plans[diff];
+  if (!p) { el.hidden = true; return; }
+  const best = typeof MockUI !== "undefined" ? MockUI.best() : null;
+  el.hidden = false;
+  el.innerHTML = '<span class="eyebrow">Final-days plan</span><h2>' + esc(p[0]) + "</h2><ol>" + p[1].map(t => "<li>" + esc(t) + "</li>").join("") + '</ol><div class="row">' + p[2].map((l, i) => '<a class="btn' + (i ? " ghost" : "") + '" href="' + l[0] + '">' + esc(l[1]) + "</a>").join("") + "</div>" + (best != null ? '<p class="small" style="opacity:.8">Best mock result so far: overall band ' + best.toFixed(1) + ".</p>" : "");
 }
 dateInput.addEventListener("change", () => { store.set("examDate", dateInput.value); renderCountdown(); renderPlan(); });
 
@@ -1699,13 +1836,9 @@ function showDict() {
   $("#dictScore").textContent = dictRight + " / " + dictTried;
 }
 function speak(text) {
-  if (!synth) return;
-  synth.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  if (voice) u.voice = voice;
-  u.lang = voice ? voice.lang : "en-GB";
-  u.rate = Number($("#dictRate").value);
-  synth.speak(u);
+  Speech.say(text, { rate: Number($("#dictRate").value) }).catch(e => {
+    if (e && e.code === "not_granted") $("#dictFeedback").innerHTML = '<div class="feedback no">Reading aloud is turned off for this page. Turn it back on in the artifact\'s Permissions menu.</div>';
+  });
 }
 function dictIsRight(it, raw) {
   let v = norm(raw);
@@ -2097,6 +2230,817 @@ function start() {
   route();
   setInterval(renderCountdown, 60000);
 }
+</script>
+
+<script>
+/* ===================== SPEECH: Claude voices → browser voice → none ===================== */
+const Speech = (() => {
+  const S = { mode: window.speechSynthesis ? "browser" : "none", state: "idle", rate: 1, tts: null, notGranted: false, fellBack: "" };
+  const subs = new Set();
+  const emit = () => subs.forEach(f => { try { f(S); } catch (e) { /* ignore */ } });
+  let bVoices = [], token = 0, curLine = 0, wd = null, bPaused = false, armWd = () => {}, bCancel = null;
+  const loadVoices = () => { try { bVoices = window.speechSynthesis ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; } catch (e) { bVoices = []; } };
+  if (window.speechSynthesis) { loadVoices(); try { speechSynthesis.addEventListener("voiceschanged", () => { loadVoices(); emit(); }); } catch (e) { /* old browsers */ } }
+  const F_RX = /female|woman|libby|sonia|hazel|susan|kate|serena|martha|samantha|victoria|karen|moira|tessa|fiona|zira|aria|jenny|emma|amy|olivia|natasha|catherine|stephanie|joanna|kendra|maisie|mia|abbie|bella|hollie|tilly/i;
+  const M_RX = /\bmale\b|ryan|george|daniel|arthur|oliver|thomas|david|\bmark\b|guy|alex|fred|rishi|aaron|james|liam|brian|matthew|eric|christopher|william|alfie|elliot|ethan|noah|oscar|reed|rocko/i;
+  const CV = { f: ["airy", "glassy"], m: ["buttery", "rounded"], n: ["glassy"] };
+  const cv = l => { const a = CV[l.g] || CV.n; return a[(l.i || 0) % a.length]; };
+  function browserVoice(g, i) {
+    const gb = bVoices.filter(v => /en[-_]GB/i.test(v.lang));
+    const pool = gb.length ? gb : bVoices;
+    if (!pool.length) return { voice: null, pitch: g === "f" ? 1.2 : g === "m" ? 0.8 : 1 };
+    if (g === "f" || g === "m") {
+      const want = pool.filter(v => g === "f" ? F_RX.test(v.name) : (M_RX.test(v.name) && !F_RX.test(v.name)));
+      if (want.length) return { voice: want[(i || 0) % want.length], pitch: 1 };
+      return { voice: pool[0], pitch: g === "f" ? 1.2 : 0.8 };
+    }
+    return { voice: pool[0], pitch: 1 };
+  }
+  const sentences = t => (t.match(/[^.!?]+[.!?]+[”’"')]*\s*|[^.!?]+$/g) || [t]).map(s => s.trim()).filter(Boolean);
+  function chunks(t, max) {
+    if (t.length <= max) return [t];
+    const out = []; let cur = "";
+    sentences(t).forEach(s => { if ((cur + " " + s).length > max && cur) { out.push(cur); cur = s; } else cur = cur ? cur + " " + s : s; });
+    if (cur) out.push(cur); return out;
+  }
+  async function init() {
+    try {
+      if (window.claude && typeof window.claude.use === "function") {
+        const t = await window.claude.use("tts");
+        if (t) {
+          S.tts = t; S.mode = "claude";
+          t.onState(e => {
+            S.state = e.state === "paused" ? "paused" : e.state === "idle" ? "idle" : "speaking";
+            if (e.state === "idle" && e.reason === "not_granted") S.notGranted = true;
+            emit();
+          });
+          t.onLine(e => { if (e.id && e.id[0] === "L") curLine = Number(e.id.slice(1)) || 0; });
+          try { t.setRate && t.setRate(S.rate).catch(() => {}); } catch (e) { /* older build */ }
+        }
+      }
+    } catch (e) { /* capability unavailable */ }
+    emit();
+  }
+  async function playClaude(lines, from) {
+    const L = [];
+    for (let i = from; i < lines.length; i++) chunks(lines[i].text, 1900).forEach(c => L.push({ text: c, voice: cv(lines[i]), id: "L" + i }));
+    curLine = from;
+    try {
+      for (let k = 0; k < L.length; k += 90) await S.tts.speak(L.slice(k, k + 90), { rate: S.rate, language: "en-GB" });
+    } catch (e) {
+      const code = (e && e.code) || "upstream_error";
+      if (code === "stopped") throw { code: "stopped", from: curLine };
+      if (code === "not_granted") { S.notGranted = true; emit(); throw { code }; }
+      if (code === "no_gesture" || code === "busy" || code === "invalid_argument") throw { code, from: curLine };
+      if (window.speechSynthesis) { S.mode = "browser"; S.fellBack = code; emit(); return playBrowser(lines, curLine); }
+      throw { code, from: curLine };
+    }
+  }
+  function playBrowser(lines, from) {
+    const synth = window.speechSynthesis;
+    try { synth.cancel(); } catch (e) { /* ignore */ }
+    const my = ++token; bPaused = false;
+    S.state = "speaking"; emit();
+    return new Promise((resolve, reject) => {
+      const parts = [];
+      for (let i = from; i < lines.length; i++) sentences(lines[i].text).forEach(s => parts.push({ s, l: lines[i], i }));
+      let k = 0;
+      bCancel = () => { clearTimeout(wd); S.state = "idle"; emit(); reject({ code: "stopped", from: curLine }); };
+      const next = () => {
+        if (my !== token) return;
+        if (k >= parts.length) { clearTimeout(wd); bCancel = null; S.state = "idle"; emit(); resolve(); return; }
+        const p = parts[k++]; curLine = p.i;
+        const u = new SpeechSynthesisUtterance(p.s);
+        const bv = browserVoice(p.l.g, p.l.i);
+        if (bv.voice) u.voice = bv.voice;
+        u.lang = bv.voice ? bv.voice.lang : "en-GB"; u.pitch = bv.pitch; u.rate = S.rate;
+        let done = false;
+        const go = () => { if (done) return; done = true; clearTimeout(wd); next(); };
+        u.onend = go; u.onerror = go;
+        Speech._u = u;
+        const est = (p.s.split(/\s+/).length * 0.6 / S.rate + 4) * 1000;
+        armWd = () => { clearTimeout(wd); wd = setTimeout(go, est); };
+        if (!bPaused) armWd();
+        synth.speak(u);
+      };
+      next();
+    });
+  }
+  return {
+    S, init,
+    onChange(f) { subs.add(f); },
+    play(lines, opts = {}) {
+      const from = opts.from || 0;
+      if (S.mode === "claude") return S.notGranted ? Promise.reject({ code: "not_granted" }) : playClaude(lines, from);
+      if (S.mode === "browser" && window.speechSynthesis) return playBrowser(lines, from);
+      return Promise.reject({ code: "no_audio" });
+    },
+    say(text, opts = {}) { if (opts.rate) this.setRate(opts.rate); return this.play([{ text, g: opts.g || "n", i: 0 }]); },
+    stop() {
+      if (S.mode === "claude" && S.tts) { try { S.tts.stop().catch(() => {}); } catch (e) { /* ignore */ } }
+      const c = bCancel; bCancel = null; token++;
+      try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+      if (c) c();
+    },
+    pause() {
+      if (S.mode === "claude" && S.tts) { try { S.tts.pause().catch(() => {}); } catch (e) { /* ignore */ } return; }
+      try { speechSynthesis.pause(); } catch (e) { /* ignore */ }
+      bPaused = true; clearTimeout(wd); S.state = "paused"; emit();
+    },
+    resume() {
+      if (S.mode === "claude" && S.tts) { try { S.tts.resume().catch(() => {}); } catch (e) { /* ignore */ } return; }
+      try { speechSynthesis.resume(); } catch (e) { /* ignore */ }
+      bPaused = false; armWd(); S.state = "speaking"; emit();
+    },
+    setRate(r) { S.rate = r; if (S.mode === "claude" && S.tts && S.tts.setRate) { try { S.tts.setRate(r).catch(() => {}); } catch (e) { /* ignore */ } } },
+    label() { return S.mode === "claude" ? (S.notGranted ? "Reading aloud is turned off for this page" : "Claude voices") : S.mode === "browser" ? "Your browser's voice" + (S.fellBack ? " (Claude voice unavailable just now)" : "") : "No audio in this browser"; }
+  };
+})();
+
+/* ===================== DICTATION (optional, for Speaking) ===================== */
+const Dict = { api: null, live: "", onFinal: null, onLive: null, onIdle: null, blocked: false };
+(async () => {
+  try {
+    if (window.claude && typeof window.claude.use === "function") {
+      const d = await window.claude.use("dictation");
+      if (d) {
+        Dict.api = d;
+        d.onFinal(e => { Dict.onFinal && Dict.onFinal(e.text); });
+        d.onPartial(e => { Dict.onLive && Dict.onLive(e.text); });
+        d.onState(e => { if (e.state === "idle") { if (e.reason === "not_granted" || e.reason === "unavailable") Dict.blocked = true; Dict.onIdle && Dict.onIdle(e.reason); } });
+        if (typeof MockUI !== "undefined") MockUI.dictReady();
+      }
+    }
+  } catch (e) { /* unavailable */ }
+})();
+
+/* ===================== CHARTS & PLANS ===================== */
+const PAL = ["--s2", "--s1", "--s3", "--s4", "--s5"];
+function chartSVG(ch) {
+  if (ch.type === "pie") return pieSVG(ch);
+  const W = 620, H = 340, L = 56, R = ch.type === "line" ? 500 : 600, T = 44, B = 290;
+  const max = ch.max, step = ch.step || 10;
+  const y = v => B - v / max * (B - T);
+  const fmt = v => ch.unit === "k" ? "£" + v + "k" : v + (ch.unit || "");
+  let s = '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace" font-size="11" role="img" aria-label="' + esc(ch.title) + '">';
+  s += '<text x="0" y="16" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" style="fill:var(--ink)">' + esc(ch.title) + "</text>";
+  for (let v = 0; v <= max; v += step) {
+    s += '<line x1="' + L + '" x2="' + R + '" y1="' + y(v) + '" y2="' + y(v) + '" style="stroke:var(--rule)"/>';
+    s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" style="fill:var(--graphite)">' + fmt(v) + "</text>";
+  }
+  const n = ch.cats.length;
+  if (ch.type === "bar") {
+    const gw = (R - L) / n, bw = Math.min(30, (gw - 18) / ch.series.length);
+    ch.cats.forEach((c, i) => {
+      const cx = L + gw * (i + 0.5);
+      ch.series.forEach((se, k) => {
+        const x = cx - ch.series.length * bw / 2 + k * bw, v = se.v[i];
+        s += '<rect x="' + (x + 1) + '" y="' + y(v) + '" width="' + (bw - 2) + '" height="' + (B - y(v)) + '" style="fill:var(' + PAL[k] + ')"/>';
+        s += '<text x="' + (x + bw / 2) + '" y="' + (y(v) - 5) + '" text-anchor="middle" font-size="10" style="fill:var(--graphite)">' + v + "</text>";
+      });
+      s += '<text x="' + cx + '" y="' + (B + 18) + '" text-anchor="middle" style="fill:var(--ink)">' + esc(c) + "</text>";
+    });
+    ch.series.forEach((se, k) => {
+      const lx = W - 20 - (ch.series.length - k) * 74;
+      s += '<rect x="' + lx + '" y="6" width="12" height="12" style="fill:var(' + PAL[k] + ')"/><text x="' + (lx + 18) + '" y="16" style="fill:var(--ink)">' + esc(se.name) + "</text>";
+    });
+  } else {
+    const x = i => L + i / (n - 1) * (R - L);
+    ch.cats.forEach((c, i) => { s += '<text x="' + x(i) + '" y="' + (B + 18) + '" text-anchor="middle" style="fill:var(--graphite)">' + esc(c) + "</text>"; });
+    const ends = ch.series.map((se, k) => ({ k, y: y(se.v[n - 1]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    ch.series.forEach((se, k) => {
+      s += '<polyline points="' + se.v.map((v, i) => x(i) + "," + y(v)).join(" ") + '" fill="none" style="stroke:var(' + PAL[k] + ')" stroke-width="2.5" stroke-linejoin="round"/>';
+      se.v.forEach((v, i) => { s += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="3.2" style="fill:var(' + PAL[k] + ');stroke:var(--sheet)" stroke-width="1.5"/>'; });
+      const e = ends.find(o => o.k === k);
+      s += '<text x="' + (R + 10) + '" y="' + (e.y + 4) + '" font-weight="600" style="fill:var(' + PAL[k] + ')">' + esc(se.name) + " " + fmt(se.v[n - 1]) + "</text>";
+    });
+  }
+  return s + "</svg>";
+}
+function pieSVG(ch) {
+  const W = 620, H = 380, r = 105, cs = [[155, 165], [465, 165]];
+  let s = '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace" font-size="11" role="img" aria-label="' + esc(ch.title) + '">';
+  s += '<text x="0" y="16" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" style="fill:var(--ink)">' + esc(ch.title) + "</text>";
+  ch.series.forEach((se, k) => {
+    const [cx, cy] = cs[k]; let a = -Math.PI / 2;
+    s += '<text x="' + cx + '" y="' + (cy - r - 14) + '" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">' + esc(se.name) + "</text>";
+    se.v.forEach((v, i) => {
+      const a2 = a + v / 100 * Math.PI * 2, large = a2 - a > Math.PI ? 1 : 0;
+      const p1 = [cx + r * Math.cos(a), cy + r * Math.sin(a)], p2 = [cx + r * Math.cos(a2), cy + r * Math.sin(a2)];
+      s += '<path d="M' + cx + " " + cy + " L" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " A" + r + " " + r + " 0 " + large + " 1 " + p2[0].toFixed(1) + " " + p2[1].toFixed(1) + ' Z" style="fill:var(' + PAL[i] + ');stroke:var(--sheet)" stroke-width="2"/>';
+      if (v >= 6) { const m = (a + a2) / 2; s += '<text x="' + (cx + r * 0.66 * Math.cos(m)).toFixed(1) + '" y="' + (cy + r * 0.66 * Math.sin(m) + 4).toFixed(1) + '" text-anchor="middle" font-weight="600" style="fill:var(--on-accent)">' + v + "%</text>"; }
+      a = a2;
+    });
+  });
+  ch.cats.forEach((c, i) => {
+    const col = i % 3, row = Math.floor(i / 3), lx = 20 + col * 200, ly = 312 + row * 26;
+    s += '<rect x="' + lx + '" y="' + (ly - 10) + '" width="12" height="12" style="fill:var(' + PAL[i] + ')"/><text x="' + (lx + 18) + '" y="' + ly + '" style="fill:var(--ink)">' + esc(c) + "</text>";
+  });
+  return s + "</svg>";
+}
+function planSVG(P) {
+  if (!P) return "";
+  let s = '<svg viewBox="0 0 ' + P.w + " " + P.h + '" class="plan-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ground floor plan with areas labelled A to G, reception at the front and stairs in the centre">';
+  s += '<rect x="10" y="10" width="' + (P.w - 20) + '" height="365" rx="3" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2"/>';
+  P.rooms.forEach(rm => {
+    s += '<rect x="' + rm.x + '" y="' + rm.y + '" width="' + rm.w + '" height="' + rm.h + '" rx="2" style="fill:var(' + (rm.land ? "--rule" : "--sheet") + ');stroke:var(--graphite)" stroke-width="1.2"/>';
+    s += '<text x="' + (rm.x + rm.w / 2) + '" y="' + (rm.y + rm.h / 2 + (rm.land ? 5 : 11)) + '" text-anchor="middle" font-family="' + (rm.land ? "IBM Plex Sans, sans-serif" : "IBM Plex Sans Condensed, sans-serif") + '" font-size="' + (rm.land ? 14 : 32) + '" font-weight="' + (rm.land ? 500 : 700) + '" style="fill:var(' + (rm.land ? "--graphite" : "--ink") + ')">' + esc(rm.t) + "</text>";
+  });
+  const e = P.entrance;
+  s += '<rect x="' + (e.x - 40) + '" y="370" width="80" height="10" style="fill:var(--paper)"/>';
+  s += '<path d="M' + e.x + " 425 L" + e.x + " 386 M" + (e.x - 8) + " 396 L" + e.x + " 386 L" + (e.x + 8) + ' 396" fill="none" style="stroke:var(--carmine)" stroke-width="2.5"/>';
+  s += '<text x="' + (e.x + 16) + '" y="412" font-family="IBM Plex Mono, monospace" font-size="12" style="fill:var(--carmine)">' + esc(e.label) + "</text>";
+  return s + "</svg>";
+}
+
+/* ===================== MOCK EXAMS ===================== */
+const MockUI = (() => {
+  const MOCKS = (window.MOCKS || []).slice().sort((a, b) => a.id - b.id);
+  const SECS = [["L", "Listening"], ["R", "Reading"], ["W", "Writing"], ["S", "Speaking"], ["X", "Results"]];
+  const TOTAL = { R: 3600, W: 3600 };
+  const MK = /\[\[\/?\d+\]\]/g;
+  let cur = null, MS = null, sec = "L", rPass = 0, wTask = "t1", hlOn = false;
+  const LS = { run: 0, step: 0, steps: [], phase: "idle", from: 0, waitLeft: 0, waitLabel: "", skip: false, paused: false, msg: "", mode: "exam", label: "" };
+  const SP = { idx: 0, steps: [], phase: "idle", left: 0, timer: null, startAt: 0, dict: false, live: "" };
+
+  const blank = () => ({ L: {}, R: {}, W: { t1: "", t2: "" }, sub: {}, sc: {}, bands: {}, t: {}, sp: {} });
+  const getMS = id => { const s = store.get("mock-" + id, null); return Object.assign(blank(), s || {}); };
+  const save = () => { if (cur) store.set("mock-" + cur.id, MS); };
+  const normAns = s => String(s || "").toLowerCase().replace(/[‘’]/g, "'").replace(/^[£$€]\s*/, "").replace(/(\d),(\d{3})/g, "$1$2").replace(/\s+/g, " ").trim().replace(/\.$/, "");
+  const gapOK = (given, acc) => { const g = normAns(given); if (!g) return false; return acc.some(a => { const n = normAns(a); return n === g || (/\d/.test(n) && n.replace(/\s/g, "") === g.replace(/\s/g, "")); }); };
+  const groupsOf = (m, s) => s === "L" ? m.listening.parts.flatMap(p => p.groups) : m.reading.passages.flatMap(p => p.groups);
+  const textsOf = (m, s) => s === "L" ? m.listening.parts.flatMap(p => p.script.map(l => l[1])) : m.reading.passages.flatMap(p => p.paras.map(x => Array.isArray(x) ? x[1] : x));
+  const evSet = (m, s) => { const set = new Set(); textsOf(m, s).forEach(t => { (t.match(/\[\[(\d+)\]\]/g) || []).forEach(x => set.add(Number(x.slice(2, -2)))); }); return set; };
+  const lBand = raw => rawToBand(raw, DATA.conv.listening);
+  const rBand = raw => rawToBand(raw, DATA.conv.academic);
+  const half = x => Math.round(x * 2) / 2;
+  const wBand = () => (MS.bands.W1 != null && MS.bands.W2 != null) ? half((Number(MS.bands.W1) + 2 * Number(MS.bands.W2)) / 3) : null;
+  const overall = st => {
+    const L = st.sc.L != null ? lBand(st.sc.L) : null, R = st.sc.R != null ? rBand(st.sc.R) : null;
+    const W = (st.bands.W1 != null && st.bands.W2 != null) ? half((Number(st.bands.W1) + 2 * Number(st.bands.W2)) / 3) : null;
+    const S = st.bands.S != null ? Number(st.bands.S) : null;
+    const all = [L, R, W, S];
+    return { L, R, W, S, O: all.every(v => v != null) ? half(all.reduce((a, b) => a + b, 0) / 4) : null };
+  };
+
+  function scoreSection(m, s, ans) {
+    const res = {}; let score = 0;
+    groupsOf(m, s).forEach(g => {
+      if (g.type === "gap") for (let n = g.qs[0]; n <= g.qs[1]; n++) {
+        const acc = g.ans[n]; const ok = g.box ? normAns(ans[n]) === acc[0] : gapOK(ans[n], acc);
+        const key = g.box ? acc[0].toUpperCase() + " (" + (g.box.find(b => b[0].toLowerCase() === acc[0]) || ["", ""])[1] + ")" : acc[0];
+        res[n] = { ok, key }; if (ok) score++;
+      }
+      if (g.type === "mcq" || g.type === "tfng") g.items.forEach(it => { const ok = (ans[it.n] || "") === it.a; res[it.n] = { ok, key: it.a, why: it.why }; if (ok) score++; });
+      if (g.type === "match") g.items.forEach(it => { const ok = String(ans[it.n] || "").toLowerCase() === String(it.a).toLowerCase(); res[it.n] = { ok, key: it.a, p: it.p }; if (ok) score++; });
+      if (g.type === "multi") {
+        const sel = ans["m" + g.qs[0]] || []; const hits = sel.filter(x => g.a.includes(x)).length;
+        res[g.qs[0]] = { ok: hits >= 1, key: g.a.join(" and ") }; res[g.qs[1]] = { ok: hits >= 2, key: g.a.join(" and ") }; score += hits;
+      }
+    });
+    return { score, res };
+  }
+
+  /* ---------- rendering helpers ---------- */
+  const qRange = g => g.qs[0] === g.qs[1] ? "Question " + g.qs[0] : "Questions " + g.qs[0] + "–" + g.qs[1];
+  const evHTML = (t, s, show) => {
+    const h = esc(t);
+    if (!show) return h.replace(MK, "");
+    return h.replace(/\[\[(\d+)\]\]/g, (m, n) => '<mark class="ev" id="ev-' + s + "-" + n + '"><sup>' + n + "</sup>").replace(/\[\[\/\d+\]\]/g, "</mark>");
+  };
+  function txtBox(s, n, review, r) {
+    const cls = review ? (r && r.ok ? " ok" : " no") : "";
+    return '<label class="ans inline' + cls + '" for="q-' + s + "-" + n + '" id="qw-' + s + "-" + n + '"><span class="ans-n">' + n + '</span><input type="text" id="q-' + s + "-" + n + '" data-sec="' + s + '" data-q="' + n + '" value="' + esc(MS[s][n] || "") + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (review ? " disabled" : "") + "></label>" + (review && r && !r.ok ? '<span class="key">' + esc(r.key) + "</span>" : "");
+  }
+  function selBox(s, n, letters, review, r) {
+    const v = MS[s][n] || "", cls = review ? (r && r.ok ? " ok" : " no") : "";
+    return '<label class="ans inline sel' + cls + '" for="q-' + s + "-" + n + '" id="qw-' + s + "-" + n + '"><span class="ans-n">' + n + '</span><select id="q-' + s + "-" + n + '" data-sec="' + s + '" data-q="' + n + '"' + (review ? " disabled" : "") + '><option value="">–</option>' + letters.map(l => '<option value="' + esc(l.toLowerCase()) + '"' + (v.toLowerCase() === l.toLowerCase() ? " selected" : "") + ">" + esc(l) + "</option>").join("") + "</select></label>" + (review && r && !r.ok ? '<span class="key">' + esc(r.key) + "</span>" : "");
+  }
+  function lineHTML(line, fill) {
+    if (line.startsWith("## ")) return '<h5 class="fl-h">' + esc(line.slice(3)) + "</h5>";
+    if (line === "↓") return '<div class="fl-arrow" aria-hidden="true">↓</div>';
+    let bul = false; if (line.startsWith("- ")) { bul = true; line = line.slice(2); }
+    return '<div class="fline' + (bul ? " bul" : "") + '">' + esc(line).replace(/\{(\d+)\}/g, (m, n) => fill(Number(n))) + "</div>";
+  }
+  function reviewLine(s, n, r, ev) {
+    if (!r) return "";
+    return '<div class="explain rv"><span class="' + (r.ok ? "rv-ok" : "rv-no") + '">' + (r.ok ? "✓ Correct." : "✗ Answer: " + esc(String(r.key).toUpperCase().replace(/^NG$/, "NOT GIVEN").replace(/^T$/, "TRUE").replace(/^F$/, "FALSE").replace(/^Y$/, "YES").replace(/^N$/, "NO")) + ".") + "</span> " +
+      (r.why ? esc(r.why) + " " : "") + (ev.has(n) ? '<button type="button" class="linkish" data-act="ev" data-sec="' + s + '" data-q="' + n + '">Show in ' + (s === "L" ? "transcript" : "passage") + "</button>" : r.p ? '<button type="button" class="linkish" data-act="para" data-p="' + r.p + '">Show paragraph ' + r.p + "</button>" : "") + "</div>";
+  }
+  function groupHTML(g, s, review, sc, ev) {
+    const res = sc ? sc.res : {};
+    let h = '<div class="qgroup"><h4>' + qRange(g) + '</h4><p class="instr">' + esc(g.instr) + "</p>";
+    if (g.type === "gap") {
+      if (g.box) h += '<ul class="heading-list">' + g.box.map(b => '<li><span class="rn">' + esc(b[0]) + "</span>" + esc(b[1]) + "</li>").join("") + "</ul>";
+      const fill = n => g.box ? selBox(s, n, g.box.map(b => b[0]), review, res[n]) : txtBox(s, n, review, res[n]);
+      if (g.title) h += '<h5 class="fl-title">' + esc(g.title) + "</h5>";
+      if (g.table) h += '<div class="tbl-wrap"><table class="q-table">' + g.table.map((r, ri) => "<tr>" + r.map(c => ri === 0 ? "<th>" + esc(c) + "</th>" : "<td>" + esc(c).replace(/\{(\d+)\}/g, (m, n) => fill(Number(n))) + "</td>").join("") + "</tr>").join("") + "</table></div>";
+      if (g.lines) h += '<div class="form-lines">' + g.lines.map(l => lineHTML(l, fill)).join("") + "</div>";
+      if (review) {
+        const ns = []; for (let n = g.qs[0]; n <= g.qs[1]; n++) ns.push(n);
+        h += '<div class="ev-links small"><span class="muted">' + (s === "L" ? "Find each answer in the transcript:" : "Find each answer in the passage:") + "</span> " + ns.map(n => ev.has(n) ? '<button type="button" class="chip ' + (res[n] && res[n].ok ? "c-ok" : "c-no") + '" data-act="ev" data-sec="' + s + '" data-q="' + n + '">' + n + "</button>" : "").join("") + "</div>";
+      }
+    }
+    if (g.type === "mcq") g.items.forEach(it => {
+      const v = MS[s][it.n] || "";
+      h += '<div class="qline" id="qw-' + s + "-" + it.n + '"><div class="stmt"><span class="qn">' + it.n + "</span>" + esc(it.q) + '</div><div class="mc-opts">' +
+        it.o.map((t, i) => { const L = "ABCDE"[i]; const cls = review ? (L === it.a ? " right" : L === v ? " wrong" : "") : ""; return '<button type="button" class="opt' + cls + '" data-act="pick" data-sec="' + s + '" data-q="' + it.n + '" data-v="' + L + '" aria-pressed="' + (v === L) + '"' + (review ? " disabled" : "") + '><b>' + L + "</b><span>" + esc(t) + "</span></button>"; }).join("") +
+        "</div>" + (review ? reviewLine(s, it.n, res[it.n], ev) : "") + "</div>";
+    });
+    if (g.type === "multi") {
+      const sel = MS[s]["m" + g.qs[0]] || [];
+      h += '<div class="qline" id="qw-' + s + "-" + g.qs[0] + '"><div class="stmt"><span class="qn">' + g.qs[0] + "–" + g.qs[1] + "</span>" + esc(g.q) + '</div><div class="mc-opts">' +
+        g.o.map((t, i) => { const L = "ABCDE"[i]; const on = sel.includes(L); const cls = review ? (g.a.includes(L) ? " right" : on ? " wrong" : "") : ""; return '<button type="button" class="opt multi' + cls + '" data-act="multi" data-sec="' + s + '" data-q="' + g.qs[0] + '" data-v="' + L + '" aria-pressed="' + on + '"' + (review ? " disabled" : "") + '><b>' + L + "</b><span>" + esc(t) + "</span></button>"; }).join("") +
+        "</div>" + (review ? reviewLine(s, g.qs[0], { ok: res[g.qs[0]].ok && res[g.qs[1]].ok, key: g.a.join(" and ") }, ev) : "") + "</div>";
+      if (review && ev.has(g.qs[1])) h += '<div class="ev-links small"><span class="muted">Second answer:</span> <button type="button" class="chip" data-act="ev" data-sec="' + s + '" data-q="' + g.qs[1] + '">' + g.qs[1] + "</button></div>";
+    }
+    if (g.type === "match") {
+      if (g.plan) h += '<div class="plan-box">' + planSVG((window.MOCK_PLANS || {})[cur.id + "-" + g.qs[0]]) + "</div>";
+      if (!g.hideOpts) h += '<div class="optbox"><span class="tag">' + esc(g.optsTitle || "Options") + '</span><ul class="heading-list">' + g.opts.map(o => '<li><span class="rn">' + esc(o[0]) + "</span>" + esc(o[1]) + "</li>").join("") + "</ul></div>";
+      g.items.forEach(it => {
+        h += '<div class="qline match-line" id="qw-' + s + "-" + it.n + '"><div class="stmt"><span class="qn">' + it.n + "</span>" + esc(it.q) + "</div>" + selBox(s, it.n, g.opts.map(o => o[0]), review, res[it.n]).replace("ans inline sel", "ans sel") + (review ? reviewLine(s, it.n, res[it.n], ev) : "") + "</div>";
+      });
+    }
+    if (g.type === "tfng") {
+      const opts = g.variant === "ynng" ? [["Y", "YES"], ["N", "NO"], ["NG", "NOT GIVEN"]] : [["T", "TRUE"], ["F", "FALSE"], ["NG", "NOT GIVEN"]];
+      g.items.forEach(it => {
+        const v = MS[s][it.n] || "";
+        h += '<div class="qline" id="qw-' + s + "-" + it.n + '"><div class="stmt"><span class="qn">' + it.n + "</span>" + esc(it.s) + '</div><div class="tfng">' +
+          opts.map(([k, lab]) => { const cls = review ? (k === it.a ? " right" : k === v ? " wrong" : "") : ""; return '<button type="button" class="' + cls.trim() + '" data-act="pick" data-sec="' + s + '" data-q="' + it.n + '" data-v="' + k + '" aria-pressed="' + (v === k) + '"' + (review ? " disabled" : "") + ">" + lab + "</button>"; }).join("") +
+          "</div>" + (review ? reviewLine(s, it.n, res[it.n], ev) : "") + "</div>";
+      });
+    }
+    return h + "</div>";
+  }
+  const answered = (s, n) => {
+    const g = groupsOf(cur, s).find(x => x.type === "multi" && (n === x.qs[0] || n === x.qs[1]));
+    if (g) { const sel = MS[s]["m" + g.qs[0]] || []; return sel.length >= (n === g.qs[0] ? 1 : 2); }
+    return !!String(MS[s][n] || "").trim();
+  };
+  function navHTML(s) {
+    let h = '<div class="navgrid" id="nav-' + s + '" aria-label="Question navigator">';
+    for (let n = 1; n <= 40; n++) h += '<button type="button" data-act="nav" data-sec="' + s + '" data-q="' + n + '" aria-label="Question ' + n + '">' + n + "</button>";
+    return h + '</div><p class="small muted nav-cap" id="navcap-' + s + '"></p>';
+  }
+  function paintNav(s) {
+    const nav = document.getElementById("nav-" + s); if (!nav) return;
+    const sc = MS.sub[s] ? scoreSection(cur, s, MS[s]) : null;
+    let c = 0;
+    $$("button", nav).forEach(b => {
+      const n = Number(b.dataset.q), a = answered(s, n); if (a) c++;
+      b.className = sc ? (sc.res[n] && sc.res[n].ok ? "ok" : "no") : a ? "done" : "";
+    });
+    const cap = document.getElementById("navcap-" + s);
+    if (cap) cap.textContent = sc ? sc.score + " of 40 correct. Green is right, orange is wrong. Tap a number to jump to it." : c + " of 40 answered. Tap a number to jump to that question.";
+  }
+
+  /* ---------- index ---------- */
+  function statusLine(st, s, label) {
+    if (s === "L" || s === "R") {
+      if (st.sub[s]) return label + ": " + st.sc[s] + "/40 · band " + (s === "L" ? lBand(st.sc[s]) : rBand(st.sc[s])).toFixed(1);
+      const n = Object.keys(st[s]).length; return label + ": " + (n ? "in progress" : "not started");
+    }
+    if (s === "W") { const W = (st.bands.W1 != null && st.bands.W2 != null) ? half((Number(st.bands.W1) + 2 * Number(st.bands.W2)) / 3) : null; return label + ": " + (W != null ? "band " + W.toFixed(1) + " (self-assessed)" : (st.W.t1 || st.W.t2) ? "in progress" : "not started"); }
+    return label + ": " + (st.bands.S != null ? "band " + Number(st.bands.S).toFixed(1) + " (self-assessed)" : "not started");
+  }
+  function renderIndex() {
+    $("#examCards").innerHTML = MOCKS.map(m => {
+      const st = getMS(m.id), o = overall(st);
+      return '<article class="exam-card"><div class="row between"><span class="tag">' + esc(m.title) + '</span>' + (o.O != null ? '<span class="band-pill">Overall ' + o.O.toFixed(1) + "</span>" : "") + "</div><h3>" + esc(m.title.replace("Mock ", "")) + '</h3><p class="small muted">' + esc(m.topics) + '</p><ul class="exam-status">' +
+        [["L", "Listening"], ["R", "Reading"], ["W", "Writing"], ["S", "Speaking"]].map(([k, l]) => "<li>" + esc(statusLine(st, k, l)) + "</li>").join("") +
+        '</ul><a class="btn" href="#exam-' + m.id + '">Open ' + esc(m.title) + "</a></article>";
+    }).join("");
+    renderHistory("#examHistory");
+  }
+  function renderHistory(sel) {
+    const el = $(sel); if (!el) return;
+    const hist = store.get("mockHistory", []);
+    if (!hist.length) { el.innerHTML = '<p class="muted small">No saved results yet. Finish all four sections of a test, then press “Save to history” on its Results tab.</p>'; return; }
+    el.innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Test</th><th class="n">L</th><th class="n">R</th><th class="n">W</th><th class="n">S</th><th class="n">Overall</th></tr></thead><tbody>' +
+      hist.slice().reverse().map(h => "<tr><td>" + esc(new Date(h.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) + "</td><td>" + esc(h.title) + '</td><td class="n">' + h.L.toFixed(1) + '</td><td class="n">' + h.R.toFixed(1) + '</td><td class="n">' + h.W.toFixed(1) + '</td><td class="n">' + h.S.toFixed(1) + '</td><td class="n"><strong>' + h.O.toFixed(1) + "</strong></td></tr>").join("") + "</tbody></table></div>";
+  }
+
+  /* ---------- runner ---------- */
+  function open(id) {
+    const m = MOCKS.find(x => x.id === id);
+    if (!m) { location.hash = "exams"; return; }
+    if (!cur || cur.id !== id) { stopAudio(); cur = m; MS = getMS(id); sec = MS.lastSec || "L"; rPass = 0; wTask = "t1"; SP.idx = MS.spIdx || 0; SP.phase = "idle"; LS.phase = "idle"; LS.step = 0; LS.steps = []; LS.msg = ""; }
+    $("#examsIndex").hidden = true; $("#examRunner").hidden = false;
+    renderRunner();
+  }
+  function renderRunner() {
+    const R = $("#examRunner");
+    R.innerHTML = '<div class="runner-head"><div class="head"><a href="#exams" class="small back">← All mock tests</a><h1>' + esc(cur.title) + '</h1><p class="small muted">' + esc(cur.topics) + '</p></div><button type="button" class="btn ghost sm" data-act="reset-test">Reset this test</button></div>' +
+      '<div class="seg sec-tabs" role="group" aria-label="Test section">' + SECS.map(([k, l]) => '<button type="button" data-act="tab" data-sec="' + k + '" aria-pressed="' + (k === sec) + '">' + l + (k !== "X" && done(k) ? ' <span class="tick">✓</span>' : "") + "</button>").join("") + "</div>" +
+      (module === "gt" ? '<p class="note small">These mocks use Academic Reading and Academic Writing Task 1. For General Training, use Listening, Writing Task 2 and Speaking as they are, and treat Reading and Task 1 as extra practice.</p>' : "") +
+      '<div id="secBody" class="sec-body"></div>';
+    renderSection();
+  }
+  const done = k => k === "L" || k === "R" ? !!MS.sub[k] : k === "W" ? wBand() != null : k === "S" ? MS.bands.S != null : false;
+  function renderSection() {
+    MS.lastSec = sec; save();
+    const B = $("#secBody");
+    if (sec === "L") B.innerHTML = renderL();
+    if (sec === "R") B.innerHTML = renderR();
+    if (sec === "W") B.innerHTML = renderW();
+    if (sec === "S") B.innerHTML = renderS();
+    if (sec === "X") B.innerHTML = renderX();
+    if (sec === "L" || sec === "R") paintNav(sec);
+    if (sec === "L") paintPlayer();
+    if (sec === "R" || sec === "W") paintTimer(sec);
+    if (sec === "W") updateWC();
+    if (sec === "S") paintSpeak();
+  }
+
+  /* ---------- Listening ---------- */
+  function renderL() {
+    const review = !!MS.sub.L, sc = review ? scoreSection(cur, "L", MS.L) : null, ev = evSet(cur, "L");
+    let h = '<div class="player" id="player"></div>' + navHTML("L");
+    cur.listening.parts.forEach((p, i) => {
+      h += '<section class="part-block" id="lp-' + i + '"><div class="row between"><h3>Part ' + (i + 1) + '</h3><span class="small muted mono">Questions ' + (i * 10 + 1) + "–" + (i * 10 + 10) + "</span></div>" +
+        p.groups.map(g => groupHTML(g, "L", review, sc, ev)).join("");
+      if (review) h += '<div class="transcript-box"><h4>Transcript · Part ' + (i + 1) + "</h4>" + p.script.map(([who, t]) => "<p><b>" + esc(who) + "</b>" + evHTML(t, "L", true) + "</p>").join("") + "</div>";
+      else h += '<details class="qt no-audio"><summary>No audio? Read the transcript instead <span class="hint">this gives the answers away</span></summary><div class="qt-body">' + p.script.map(([who, t]) => "<p><b>" + esc(who) + ":</b> " + evHTML(t, "L", false) + "</p>").join("") + "</div></details>";
+      h += "</section>";
+    });
+    h += '<div class="row">' + (review ? '<button type="button" class="btn ghost" data-act="redo" data-sec="L">Clear answers and try again</button>' : '<button type="button" class="btn" data-act="submit" data-sec="L">Submit Listening</button><span class="small muted">Answers are saved as you type.</span>') + "</div>";
+    return h;
+  }
+  const scriptLines = p => {
+    const idx = { f: 0, m: 0 }, map = {};
+    Object.entries(p.speakers).forEach(([name, g]) => { map[name] = { g, i: idx[g]++ }; });
+    return p.script.map(([who, t]) => ({ text: t.replace(MK, ""), g: (map[who] || { g: "n" }).g, i: (map[who] || { i: 0 }).i }));
+  };
+  const nar = t => [{ text: t, g: "n", i: 0 }];
+  function buildSteps(only) {
+    const st = [];
+    cur.listening.parts.forEach((p, i) => {
+      if (only != null && only !== i) return;
+      st.push({ type: "say", part: i, lines: nar(p.intro), label: "Part " + (i + 1) + " · introduction" });
+      st.push({ type: "wait", part: i, secs: only != null ? 20 : 30, label: "Part " + (i + 1) + " · read the questions" });
+      st.push({ type: "say", part: i, lines: scriptLines(p), label: "Part " + (i + 1) + " · recording" });
+      if (only != null) return;
+      if (i < 3) { st.push({ type: "say", part: i, lines: nar("That is the end of Part " + (i + 1) + "."), label: "Part " + (i + 1) + " · end" }); st.push({ type: "wait", part: i, secs: 20, label: "Check your answers to Part " + (i + 1) }); }
+      else { st.push({ type: "say", part: i, lines: nar("That is the end of the listening test. You now have two minutes to check your answers."), label: "End of test" }); st.push({ type: "wait", part: i, secs: 120, label: "Check all your answers" }); }
+    });
+    return st;
+  }
+  async function runSteps() {
+    const my = ++LS.run; LS.msg = ""; LS.paused = false;
+    while (LS.step < LS.steps.length) {
+      if (my !== LS.run) return;
+      const st = LS.steps[LS.step]; LS.label = st.label; LS.partNow = st.part;
+      if (st.type === "say") {
+        LS.phase = "playing"; paintPlayer();
+        try { await Speech.play(st.lines, { from: LS.from }); LS.from = 0; }
+        catch (e) {
+          if (my !== LS.run) return;
+          LS.from = (e && e.from) || 0; LS.phase = "halted";
+          const c = e && e.code;
+          LS.msg = c === "not_granted" ? "Reading aloud is turned off for this page. Turn it back on in the artifact's Permissions menu, or use the transcript under each part." :
+            c === "no_audio" ? "This browser can't play audio. Use the transcript under each part instead." :
+            c === "stopped" ? "Audio stopped." : "The audio was interrupted. Press Continue to carry on.";
+          paintPlayer(); return;
+        }
+      } else {
+        LS.phase = "waiting"; LS.waitLeft = st.secs; LS.skip = false; paintPlayer();
+        await new Promise(res => { const iv = setInterval(() => { if (my !== LS.run) { clearInterval(iv); res(); return; } if (!LS.paused) LS.waitLeft -= 0.25; if (LS.waitLeft <= 0 || LS.skip) { clearInterval(iv); res(); } paintPlayerClock(); }, 250); });
+        if (my !== LS.run) return;
+      }
+      LS.step++;
+    }
+    LS.phase = "ended"; LS.label = LS.mode === "exam" ? "The recording has finished" : "Part finished"; paintPlayer(); beep();
+  }
+  function stopAudio() { LS.run++; Speech.stop(); if (LS.phase === "playing" || LS.phase === "waiting") LS.phase = "halted"; }
+  function paintPlayerClock() { const c = $("#plClock"); if (c) c.textContent = LS.phase === "waiting" ? fmtTime(Math.ceil(LS.waitLeft)) : ""; }
+  function paintPlayer() {
+    const P = $("#player"); if (!P || !cur) return;
+    if (MS.sub.L) { const s = MS.sc.L; P.innerHTML = '<div class="row between"><div class="head"><span class="tag">Listening marked</span><span class="result-big">' + s + '/40 <small>band ' + lBand(s).toFixed(1) + '</small></span></div><p class="small muted" style="max-width:46ch">Each part now shows its transcript with the answers highlighted. Wrong answers show the correct key in green.</p></div>'; return; }
+    const exam = LS.mode === "exam", busy = LS.phase === "playing" || LS.phase === "waiting";
+    const total = LS.steps.length || 1, stepsBar = LS.steps.length ? '<div class="pl-steps">' + LS.steps.map((s, i) => '<span class="' + (i < LS.step ? "done" : i === LS.step && LS.phase !== "ended" ? "now" : "") + '"></span>').join("") + "</div>" : "";
+    let btns = "";
+    if (!busy && LS.phase !== "halted") btns += exam ? '<button type="button" class="btn" data-act="l-start">' + (LS.phase === "ended" ? "Play the whole test again" : "▶ Start the Listening test") + "</button>" : cur.listening.parts.map((p, i) => '<button type="button" class="btn' + (i ? " ghost" : "") + '" data-act="l-part" data-i="' + i + '">▶ Part ' + (i + 1) + "</button>").join("");
+    if (LS.phase === "halted") btns += '<button type="button" class="btn" data-act="l-cont">Continue</button><button type="button" class="btn ghost" data-act="l-restart">Restart</button>';
+    if (busy) btns += (LS.paused ? '<button type="button" class="btn" data-act="l-resume">Resume</button>' : '<button type="button" class="btn ghost" data-act="l-pause">Pause</button>') + '<button type="button" class="btn ghost" data-act="l-stop">Stop</button>' + (LS.phase === "waiting" ? '<button type="button" class="btn ghost" data-act="l-skip">Skip wait</button>' : "");
+    P.innerHTML = '<div class="row between"><div class="seg" role="group" aria-label="Listening mode"><button type="button" data-act="l-mode" data-v="exam" aria-pressed="' + exam + '">Exam mode</button><button type="button" data-act="l-mode" data-v="practice" aria-pressed="' + !exam + '">Practice by part</button></div>' +
+      '<label class="field inline-field" for="plRate">Speed <select id="plRate">' + [["0.85", "Slower"], ["1", "Normal"], ["1.1", "Faster"]].map(([v, l]) => '<option value="' + v + '"' + (Number(v) === Speech.S.rate ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label></div>" +
+      '<p class="small muted">' + (exam ? "Like the real test: each part plays once, with time to read the questions before it and to check after it. Answer as you listen." : "Play any part as often as you like. Good for training, not for scoring yourself.") + "</p>" +
+      '<div class="pl-status"><span class="phase">' + esc(LS.phase === "idle" ? "Ready" : LS.phase === "ended" ? (LS.label || "Finished") : LS.label || "") + (LS.paused ? " · paused" : "") + '</span><span class="clock mono" id="plClock"></span></div>' + stepsBar +
+      '<div class="row">' + btns + "</div>" + (LS.msg ? '<p class="feedback no small">' + esc(LS.msg) + "</p>" : "") +
+      '<p class="small muted voice-note">Voice: ' + esc(Speech.label()) + ". Headphones help.</p>";
+    paintPlayerClock();
+  }
+
+  /* ---------- Reading ---------- */
+  function passageHTML(p, i, review) {
+    return "<h3>" + esc(p.title) + '</h3><p class="np small muted"><em>' + esc(p.sub) + "</em></p>" + p.paras.map(x => Array.isArray(x)
+      ? '<p id="pp-' + i + "-" + x[0] + '"><span class="pl">' + x[0] + "</span><span>" + evHTML(x[1], "R", review) + "</span></p>"
+      : '<p class="np">' + evHTML(x, "R", review) + "</p>").join("");
+  }
+  function renderR() {
+    const review = !!MS.sub.R, sc = review ? scoreSection(cur, "R", MS.R) : null, ev = evSet(cur, "R");
+    let h = '<div class="rbar"><div class="seg" role="group" aria-label="Passage">' + cur.reading.passages.map((p, i) => '<button type="button" data-act="pass" data-i="' + i + '" aria-pressed="' + (i === rPass) + '">Passage ' + (i + 1) + "</button>").join("") + '</div>' + timerHTML("R") + "</div>";
+    h += '<div class="row small hl-bar"><button type="button" class="btn ghost sm" data-act="hl" aria-pressed="' + hlOn + '">Highlighter: ' + (hlOn ? "on" : "off") + '</button><button type="button" class="btn ghost sm" data-act="hl-clear">Clear my highlights</button><span class="muted">With the highlighter on, select words in the passage to mark them; tap a mark to remove it.</span></div>';
+    h += review ? '<div class="player"><div class="head"><span class="tag">Reading marked</span><span class="result-big">' + MS.sc.R + '/40 <small>band ' + rBand(MS.sc.R).toFixed(1) + '</small></span></div><p class="small muted">The evidence for each answer is highlighted in the passages, numbered by question.</p></div>' : "";
+    h += navHTML("R");
+    cur.reading.passages.forEach((p, i) => {
+      h += '<div class="pass-pane" data-pass="' + i + '"' + (i !== rPass ? " hidden" : "") + '><div class="split"><article class="passage' + (hlOn ? " hl-on" : "") + '" id="pass-' + i + '">' + passageHTML(p, i, review) + '</article><div class="qs">' + p.groups.map(g => groupHTML(g, "R", review, sc, ev)).join("") + "</div></div></div>";
+    });
+    h += '<div class="row">' + (review ? '<button type="button" class="btn ghost" data-act="redo" data-sec="R">Clear answers and try again</button>' : '<button type="button" class="btn" data-act="submit" data-sec="R">Submit Reading</button><span class="small muted">The timer is optional. When it reaches zero, your answers are marked automatically.</span>') + "</div>";
+    return h;
+  }
+  function passOfQ(n) { let found = 0; cur.reading.passages.forEach((p, i) => p.groups.forEach(g => { if (n >= g.qs[0] && n <= g.qs[1]) found = i; })); return found; }
+  function setPass(i) { rPass = i; $$(".pass-pane").forEach(p => { p.hidden = Number(p.dataset.pass) !== i; }); $$('[data-act="pass"]').forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i))); }
+  function highlightSel(container) {
+    const sel = window.getSelection(); if (!sel || !sel.rangeCount || sel.isCollapsed) return;
+    const range = sel.getRangeAt(0); if (!container.contains(range.commonAncestorContainer)) return;
+    const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = [];
+    while (walker.nextNode()) { const n = walker.currentNode; if (range.intersectsNode(n) && n.nodeValue.trim()) nodes.push(n); }
+    nodes.forEach(n => {
+      let s = 0, e = n.length; if (n === range.startContainer) s = range.startOffset; if (n === range.endContainer) e = range.endOffset;
+      if (s >= e || n.parentNode.closest("sup")) return;
+      const mid = n.splitText(s); mid.splitText(e - s);
+      const m = document.createElement("mark"); m.className = "hl"; mid.parentNode.insertBefore(m, mid); m.appendChild(mid);
+    });
+    sel.removeAllRanges();
+  }
+  const unwrap = m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); };
+
+  /* ---------- timers (persisted, keep running across views) ---------- */
+  const tLeft = k => { const t = MS.t[k]; if (!t) return TOTAL[k]; return t.endAt ? Math.max(0, (t.endAt - Date.now()) / 1000) : t.left; };
+  const tRunning = k => !!(MS.t[k] && MS.t[k].endAt);
+  function timerHTML(k) { return '<div class="timer" id="tm-' + k + '"><span class="clock" id="clk-' + k + '"></span><button type="button" class="btn sm" data-act="timer" data-k="' + k + '"></button><button type="button" class="btn ghost sm" data-act="timer-reset" data-k="' + k + '">Reset</button></div>'; }
+  function paintTimer(k) {
+    const el = document.getElementById("tm-" + k); if (!el) return;
+    const left = tLeft(k);
+    $("#clk-" + k).textContent = fmtTime(Math.ceil(left));
+    $('[data-act="timer"]', el).textContent = tRunning(k) ? "Pause" : left <= 0 ? "Time is up" : left < TOTAL[k] ? "Resume" : "Start 60 minutes";
+    $('[data-act="timer"]', el).disabled = left <= 0;
+    el.classList.toggle("warn", left > 0 && left <= 600); el.classList.toggle("done", left <= 0);
+  }
+  setInterval(() => {
+    if (!cur) return;
+    ["R", "W"].forEach(k => {
+      if (!tRunning(k)) return;
+      const left = tLeft(k);
+      if (left <= 0) {
+        MS.t[k] = { left: 0 }; save(); beep();
+        if (k === "R" && !MS.sub.R) { submit("R", true); }
+        if (k === "W") { const b = $("#wMsg"); if (b) b.textContent = "Time is up. In the real test you would stop writing now."; }
+      }
+      paintTimer(k);
+    });
+  }, 500);
+
+  /* ---------- Writing ---------- */
+  function renderW() {
+    const w = cur.writing;
+    let h = '<div class="rbar"><div class="seg" role="group" aria-label="Writing task"><button type="button" data-act="wtab" data-v="t1" aria-pressed="' + (wTask === "t1") + '">Task 1 · 20 min</button><button type="button" data-act="wtab" data-v="t2" aria-pressed="' + (wTask === "t2") + '">Task 2 · 40 min</button></div>' + timerHTML("W") + '</div><p class="small muted" id="wMsg">One 60-minute timer for both tasks, as in the real test. Spellcheck is off. Your text is saved as you type.</p>';
+    ["t1", "t2"].forEach(t => {
+      const task = w[t];
+      h += '<div class="w-pane" data-task="' + t + '"' + (t !== wTask ? " hidden" : "") + '><div class="studio"><div class="block" style="gap:14px"><div class="prompt-box"><span class="tag">' + (t === "t1" ? "Writing Task 1 · at least 150 words" : "Writing Task 2 · at least 250 words") + "</span><p>" + esc(task.text) + "</p>" +
+        (task.chart ? '<div class="chart-box">' + chartSVG(task.chart) + "</div>" : "") + '</div><label class="field" for="mw-' + t + '">Your answer<textarea id="mw-' + t + '" spellcheck="false" placeholder="Plan for a few minutes, then write here.">' + esc(MS.W[t] || "") + '</textarea></label><div class="row between"><span class="score" id="mwc-' + t + '"></span></div><div class="wc-bar" id="mwb-' + t + '"><i></i></div></div>' +
+        '<div class="block" style="gap:10px"><h4>Checklist</h4><div class="checklist">' + DATA.checklists[t === "t1" ? "t1ac" : "t2"].map((c, i) => '<label class="task" for="mck-' + t + i + '"><input type="checkbox" id="mck-' + t + i + '"><span>' + esc(c) + "</span></label>").join("") + "</div></div></div></div>";
+    });
+    h += '<div class="row"><button type="button" class="btn" data-act="w-finish">' + (MS.sub.W ? "Update my assessment" : "Finish and assess my writing") + "</button></div>";
+    if (MS.sub.W) {
+      const bsel = (id, v) => '<select id="' + id + '"><option value="">Choose</option>' + [9, 8.5, 8, 7.5, 7, 6.5, 6, 5.5, 5, 4.5, 4].map(b => '<option value="' + b + '"' + (v != null && Number(v) === b ? " selected" : "") + ">" + b.toFixed(1) + "</option>").join("") + "</select>";
+      const wb = wBand();
+      h += '<div class="card"><div class="card-head"><div class="head"><span class="tag">Self-assessment</span><h3>Compare your answers with what examiners look for</h3></div><span class="score">Writing band: <b id="wBandOut">' + (wb != null ? wb.toFixed(1) : "–") + '</b></span></div><div class="grid g2">' +
+        '<div class="block" style="gap:10px"><h4>Task 1: what a strong answer covers</h4><ul class="clean small">' + w.t1.keys.map(k => "<li>" + esc(k) + "</li>").join("") + '</ul><label class="field" for="wb1">My Task 1 band ' + bsel("wb1", MS.bands.W1) + "</label></div>" +
+        '<div class="block" style="gap:10px"><h4>Task 2 (' + esc(w.t2.type) + "): a band 7+ plan</h4><ul class=\"clean small\">" + w.t2.plan.map(k => "<li>" + esc(k) + "</li>").join("") + '</ul><label class="field" for="wb2">My Task 2 band ' + bsel("wb2", MS.bands.W2) + "</label></div></div>" +
+        '<p class="small muted">Use the band 6, 7 and 8 descriptions on the Writing page. Be strict: if any criterion is clearly weaker, go half a band lower. Task 2 counts double, so the writing band is (Task 1 + 2 × Task 2) ÷ 3, rounded to the nearest half band. This is an estimate.</p></div>';
+    }
+    return h;
+  }
+  function updateWC() {
+    ["t1", "t2"].forEach(t => {
+      const ta = document.getElementById("mw-" + t); if (!ta) return;
+      const n = wordCount(ta.value), min = t === "t1" ? 150 : 250;
+      $("#mwc-" + t).innerHTML = "<b>" + n + "</b> words · minimum " + min;
+      $("#mwb-" + t + " i").style.width = Math.min(100, n / min * 100) + "%";
+      $("#mwb-" + t).classList.toggle("met", n >= min);
+    });
+  }
+
+  /* ---------- Speaking ---------- */
+  function speakSteps() {
+    const sp = cur.speaking, st = [];
+    sp.p1.forEach(([topic, qs], ti) => qs.forEach((q, qi) => st.push({ part: 1, q, say: (qi === 0 ? (ti === 0 ? "In this first part, I'd like to ask you some questions about yourself. Let's talk about " : "Now let's talk about ") + topic.toLowerCase() + ". " : "") + q, secs: 25 })));
+    st.push({ part: 2, card: true, q: sp.p2.title, say: "Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Here is your topic. " + sp.p2.title, secs: 120, prep: 60 });
+    sp.p3.forEach((q, i) => st.push({ part: 3, q, say: (i === 0 ? "We've been talking about the topic on your card. I'd like to discuss with you some more general questions related to it. " : "") + q, secs: 45 }));
+    return st;
+  }
+  function renderS() {
+    SP.steps = speakSteps(); if (SP.idx >= SP.steps.length) SP.idx = 0;
+    const dictAvail = !!Dict.api && !Dict.blocked;
+    let h = '<div class="card speak-card" id="speakCard"></div>';
+    h += '<div class="block"><h3>Your answers</h3><p class="small muted">' + (dictAvail ? "With transcription on, each answer appears here with its length, pace and filler words." : "Transcription works in Chrome and the Claude desktop app. Elsewhere, record yourself on your phone and listen back.") + '</p><div id="spAnswers" class="sp-answers"></div></div>';
+    const bsel = '<select id="sBand"><option value="">Choose</option>' + [9, 8.5, 8, 7.5, 7, 6.5, 6, 5.5, 5, 4.5, 4].map(b => '<option value="' + b + '"' + (MS.bands.S != null && Number(MS.bands.S) === b ? " selected" : "") + ">" + b.toFixed(1) + "</option>").join("") + "</select>";
+    h += '<div class="card"><div class="card-head"><div class="head"><span class="tag">Self-assessment</span><h3>Estimate your Speaking band</h3></div><label class="field inline-field" for="sBand">My band ' + bsel + '</label></div><div class="tbl-wrap"><table><thead><tr><th>Band</th><th>Fluency</th><th>Vocabulary</th><th>Grammar</th><th>Pronunciation</th></tr></thead><tbody>' +
+      '<tr><td class="n"><strong>6</strong></td><td>Willing to speak at length, but loses coherence at times with repetition or hesitation.</td><td>Enough to discuss topics at length; paraphrases with mixed success.</td><td>Mix of simple and complex forms, with frequent errors in complex ones.</td><td>Generally clear, but some sounds or stress are unclear.</td></tr>' +
+      '<tr><td class="n"><strong>7</strong></td><td>Speaks at length without noticeable effort; some hesitation while searching for language.</td><td>Flexible, with some less common and idiomatic words.</td><td>Frequent error-free sentences, with some errors.</td><td>Easy to understand, with a range of features.</td></tr>' +
+      '<tr><td class="n"><strong>8</strong></td><td>Fluent, with only occasional hesitation for ideas rather than words.</td><td>Wide range used precisely, with rare slips.</td><td>Wide range, with the majority of sentences error-free.</td><td>Easy to understand throughout; accent has minimal effect.</td></tr></tbody></table></div></div>';
+    return h;
+  }
+  const FILLERS = /\b(um+|uh+|erm+|er|ah+|you know|i mean)\b/gi;
+  function answerStats(a) { const w = wordCount(a.text || ""); const f = ((a.text || "").match(FILLERS) || []).length; const wpm = a.secs ? Math.round(w / (a.secs / 60)) : 0; return { w, f, wpm }; }
+  function paintSpeak() {
+    const C = $("#speakCard"); if (!C) return;
+    const st = SP.steps[SP.idx], total = SP.steps.length;
+    const partSteps = SP.steps.filter(s => s.part === st.part), qNo = partSteps.indexOf(st) + 1;
+    const dictAvail = !!Dict.api && !Dict.blocked;
+    let body = st.card ? '<div class="cue"><span class="tag">Candidate task card</span><span class="cue-title">' + esc(cur.speaking.p2.title) + '</span><span class="say">You should say:</span><ul>' + cur.speaking.p2.pts.map(p => "<li>" + esc(p) + "</li>").join("") + "</ul><span>" + esc(cur.speaking.p2.exp) + "</span></div>" : '<p class="big-q">' + esc(st.q) + "</p>";
+    const answering = SP.phase === "answer", prepping = SP.phase === "prep";
+    let btns = '<button type="button" class="btn ghost" data-act="s-ask">🔊 Hear the examiner</button>';
+    if (st.card && SP.phase !== "prep" && SP.phase !== "answer" && !SP.prepDone) btns += '<button type="button" class="btn" data-act="s-prep">Start 1 minute preparation</button>';
+    else if (!answering && !prepping) btns += '<button type="button" class="btn" data-act="s-answer">' + (st.card ? "Start talking (2 minutes)" : "Start my answer") + "</button>";
+    if (answering || prepping) btns += '<button type="button" class="btn ghost" data-act="s-stop">' + (prepping ? "Skip preparation" : "Finish answer") + "</button>";
+    btns += '<button type="button" class="btn ghost" data-act="s-prev"' + (SP.idx === 0 ? " disabled" : "") + '>Back</button><button type="button" class="btn ghost" data-act="s-next"' + (SP.idx >= total - 1 ? " disabled" : "") + ">Next question →</button>";
+    C.innerHTML = '<div class="row between"><span class="phase">Part ' + st.part + " · " + (st.card ? "long turn" : "question " + qNo + " of " + partSteps.length) + '</span><span class="score">' + (SP.idx + 1) + " / " + total + '</span></div><div class="progress"><i style="width:' + ((SP.idx + 1) / total * 100) + '%"></i></div>' + body +
+      '<div class="timer' + (SP.left > 0 && SP.left <= 10 && answering ? " warn" : "") + '"><span class="clock" id="sClock">' + fmtTime(answering || prepping ? SP.left : st.secs) + '</span><span class="small muted">' + (prepping ? "preparation: make notes" : answering ? "speaking" + (SP.dict ? " · transcribing" : "") : st.card ? "1 min to prepare, then up to 2 min" : "suggested answer time") + "</span></div>" +
+      '<div class="row">' + btns + "</div>" +
+      (dictAvail ? '<label class="small row" for="sDict" style="gap:6px"><input type="checkbox" id="sDict"' + (MS.dictOn ? " checked" : "") + "> Transcribe my answers (asks for microphone access once)</label>" : "") +
+      '<p class="transcript live" id="sLive"' + (answering && SP.dict ? "" : " hidden") + ">" + esc(SP.liveText || "") + "</p>" +
+      '<p class="small muted">Press “Next question” and the examiner reads it aloud. Answer out loud as you would in the room.</p>';
+    paintAnswers();
+  }
+  function paintAnswers() {
+    const el = $("#spAnswers"); if (!el) return;
+    const items = SP.steps.map((st, i) => ({ st, i, a: MS.sp[i] })).filter(x => x.a && (x.a.text || x.a.secs));
+    if (!items.length) { el.innerHTML = '<p class="small muted">Nothing yet.</p>'; return; }
+    el.innerHTML = items.map(({ st, i, a }) => { const s = answerStats(a); return '<div class="sp-ans"><div class="row between"><span class="tag">Part ' + st.part + " · " + esc(st.q) + '</span><span class="score">' + Math.round(a.secs || 0) + " s" + (a.text ? " · " + s.w + " words · " + s.wpm + " words/min · " + s.f + " filler" + (s.f === 1 ? "" : "s") : "") + "</span></div>" + (a.text ? '<p class="small">' + esc(a.text) + "</p>" : "") + "</div>"; }).join("") +
+      '<p class="small muted">Natural speech is usually 120–160 words per minute. Part 2 answers under about 1 minute 30 seconds are short. Fewer fillers sounds more fluent.</p>';
+  }
+  function spTick() {
+    SP.left = Math.max(0, SP.left - 1);
+    const c = $("#sClock"); if (c) c.textContent = fmtTime(SP.left);
+    if (SP.left <= 0) { clearInterval(SP.timer); SP.timer = null; beep(); if (SP.phase === "prep") { SP.phase = "idle"; SP.prepDone = true; paintSpeak(); } else if (SP.phase === "answer") endAnswer(); }
+  }
+  function startAnswer() {
+    const st = SP.steps[SP.idx];
+    const want = !!(Dict.api && !Dict.blocked && MS.dictOn);
+    SP.dict = false; SP.liveText = "";
+    if (want) {
+      SP.dict = true;
+      Dict.api.start().catch(e => { SP.dict = false; if (e && (e.code === "not_granted" || e.code === "unavailable")) Dict.blocked = true; const l = $("#sLive"); if (l) { l.hidden = false; l.textContent = e && e.code === "not_granted" ? "Microphone access was not allowed, so answers won't be transcribed." : "Transcription is unavailable right now. Keep speaking; the timer still runs."; } });
+    }
+    Speech.stop();
+    MS.sp[SP.idx] = { text: "", secs: 0 }; save();
+    SP.phase = "answer"; SP.left = st.secs; SP.startAt = Date.now();
+    clearInterval(SP.timer); SP.timer = setInterval(spTick, 1000);
+    paintSpeak();
+  }
+  function endAnswer() {
+    clearInterval(SP.timer); SP.timer = null;
+    const a = MS.sp[SP.idx] || { text: "" }; a.secs = Math.round((Date.now() - SP.startAt) / 1000); MS.sp[SP.idx] = a; save();
+    SP.phase = "idle";
+    if (SP.dict && Dict.api) { Dict.api.stop().catch(() => {}).then(() => { SP.dict = false; paintSpeak(); }); }
+    paintSpeak();
+  }
+  Dict.onFinal = t => { if (SP.phase === "answer" || SP.dict) { const a = MS.sp[SP.idx] || { text: "", secs: 0 }; a.text = (a.text ? a.text + t : t.replace(/^\s+/, "")); MS.sp[SP.idx] = a; save(); SP.liveText = a.text; const l = $("#sLive"); if (l) l.textContent = a.text; } };
+  Dict.onLive = t => { const l = $("#sLive"); if (l && SP.phase === "answer") l.textContent = (SP.liveText ? SP.liveText + " " : "") + t; };
+  function goStep(i, speakIt) {
+    if (SP.phase === "answer") endAnswer();
+    clearInterval(SP.timer); SP.timer = null; SP.phase = "idle"; SP.prepDone = false;
+    SP.idx = Math.max(0, Math.min(SP.steps.length - 1, i)); MS.spIdx = SP.idx; save();
+    paintSpeak();
+    if (speakIt) Speech.play([{ text: SP.steps[SP.idx].say, g: "m", i: 1 }]).catch(() => {});
+  }
+
+  /* ---------- Results ---------- */
+  function renderX() {
+    const o = overall(MS);
+    const row = (label, k, val, extra) => '<tr><td><strong>' + label + "</strong></td><td>" + extra + '</td><td class="n">' + (val != null ? '<strong>' + val.toFixed(1) + "</strong>" : '<button type="button" class="btn ghost sm" data-act="tab" data-sec="' + k + '">Do this section</button>') + "</td></tr>";
+    let h = '<div class="calc card"><div class="block" style="gap:12px"><h3>' + esc(cur.title) + ' results</h3><div class="tbl-wrap"><table><thead><tr><th>Paper</th><th>Detail</th><th class="n">Band</th></tr></thead><tbody>' +
+      row("Listening", "L", o.L, MS.sub.L ? MS.sc.L + " / 40 correct" : "not submitted") +
+      row("Reading", "R", o.R, MS.sub.R ? MS.sc.R + " / 40 correct" : "not submitted") +
+      row("Writing", "W", o.W, MS.bands.W1 != null && MS.bands.W2 != null ? "Task 1: " + Number(MS.bands.W1).toFixed(1) + " · Task 2: " + Number(MS.bands.W2).toFixed(1) + " (self-assessed)" : "assess both tasks on the Writing tab") +
+      row("Speaking", "S", o.S, o.S != null ? "self-assessed" : "choose a band on the Speaking tab") +
+      '</tbody></table></div><p class="small muted">Listening and Reading use the usual raw-score conversion (Academic scale). Conversions vary slightly between real test versions.</p></div>' +
+      '<div class="calc-result"><span class="tag">Overall band</span><span class="band-big">' + (o.O != null ? o.O.toFixed(1) : "–") + '</span><span class="small muted">' + (o.O != null ? "Average of the four bands, rounded to the nearest half band." : "Complete all four sections to see your overall band.") + "</span>" +
+      (o.O != null ? '<button type="button" class="btn" data-act="save-hist">Save to history</button>' : "") + "</div></div>";
+    if (o.O != null) {
+      const parts = [["Listening", o.L, "#listening"], ["Reading", o.R, "#reading"], ["Writing", o.W, "#writing"], ["Speaking", o.S, "#speaking"]].sort((a, b) => a[1] - b[1]);
+      h += '<p class="note">Weakest paper: <strong>' + parts[0][0] + "</strong> (band " + parts[0][1].toFixed(1) + '). Review its guide before the next mock: <a href="' + parts[0][2] + '">open the ' + parts[0][0] + " page</a>.</p>";
+    }
+    h += '<div class="block"><h3>History</h3><div id="runnerHistory"></div></div>';
+    setTimeout(() => renderHistory("#runnerHistory"), 0);
+    return h;
+  }
+
+  /* ---------- actions ---------- */
+  function submit(s, auto) {
+    const sc = scoreSection(cur, s, MS[s]);
+    MS.sub[s] = true; MS.sc[s] = sc.score; save();
+    if (s === "L") stopAudio();
+    if (s === "R" && tRunning("R")) MS.t.R = { left: tLeft("R") };
+    save(); renderRunner();
+    if (auto) { const b = $("#secBody"); if (b) b.insertAdjacentHTML("afterbegin", '<p class="feedback no">Time is up. Your Reading answers have been marked automatically.</p>'); }
+    window.scrollTo(0, 0);
+  }
+  function confirmClick(b, fn) {
+    if (b.dataset.armed) { delete b.dataset.armed; fn(); return; }
+    const old = b.textContent; b.dataset.armed = "1"; b.textContent = "Press again to confirm";
+    setTimeout(() => { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = old; } }, 3500);
+  }
+  function jumpTo(el) { if (!el) return; el.scrollIntoView({ block: "center", behavior: "smooth" }); el.classList.add("flash-hl"); setTimeout(() => el.classList.remove("flash-hl"), 1600); }
+
+  const root = () => $("#examRunner");
+  function wire() {
+    const R = root();
+    R.addEventListener("input", e => {
+      const t = e.target;
+      if (t.dataset && t.dataset.sec && t.dataset.q) { MS[t.dataset.sec][t.dataset.q] = t.value; save(); paintNav(t.dataset.sec); }
+      if (t.id === "mw-t1" || t.id === "mw-t2") { MS.W[t.id.slice(3)] = t.value; save(); updateWC(); }
+    });
+    R.addEventListener("change", e => {
+      const t = e.target;
+      if (t.tagName === "SELECT" && t.dataset.sec && t.dataset.q) { MS[t.dataset.sec][t.dataset.q] = t.value; save(); paintNav(t.dataset.sec); }
+      if (t.id === "plRate") Speech.setRate(Number(t.value));
+      if (t.id === "wb1" || t.id === "wb2") { MS.bands[t.id === "wb1" ? "W1" : "W2"] = t.value === "" ? null : Number(t.value); save(); const o = $("#wBandOut"); const wb = wBand(); if (o) o.textContent = wb != null ? wb.toFixed(1) : "–"; }
+      if (t.id === "sBand") { MS.bands.S = t.value === "" ? null : Number(t.value); save(); }
+      if (t.id === "sDict") { MS.dictOn = t.checked; save(); }
+    });
+    R.addEventListener("click", e => {
+      const mk = e.target.closest("mark.hl");
+      if (mk && hlOn) { unwrap(mk); return; }
+      const b = e.target.closest("button"); if (!b) return;
+      const act = b.dataset.act, s = b.dataset.sec;
+      if (act === "tab") { sec = s; if (sec !== "L" && (LS.phase === "playing" || LS.phase === "waiting")) stopAudio(); renderRunner(); return; }
+      if (act === "pick") { MS[s][b.dataset.q] = b.dataset.v; save(); $$('[data-act="pick"][data-sec="' + s + '"][data-q="' + b.dataset.q + '"]', R).forEach(x => x.setAttribute("aria-pressed", String(x === b))); paintNav(s); return; }
+      if (act === "multi") {
+        const key = "m" + b.dataset.q; let sel = (MS[s][key] || []).slice(); const v = b.dataset.v;
+        if (sel.includes(v)) sel = sel.filter(x => x !== v); else { sel.push(v); if (sel.length > 2) sel.shift(); }
+        MS[s][key] = sel; save();
+        $$('[data-act="multi"][data-sec="' + s + '"][data-q="' + b.dataset.q + '"]', R).forEach(x => x.setAttribute("aria-pressed", String(sel.includes(x.dataset.v))));
+        paintNav(s); return;
+      }
+      if (act === "nav") {
+        const n = Number(b.dataset.q);
+        if (s === "R") setPass(passOfQ(n));
+        let el = document.getElementById("qw-" + s + "-" + n);
+        if (!el) { const g = groupsOf(cur, s).find(x => x.type === "multi" && n === x.qs[1]); if (g) el = document.getElementById("qw-" + s + "-" + g.qs[0]); }
+        jumpTo(el); const inp = el && $("input,select", el); if (inp && !inp.disabled) setTimeout(() => inp.focus({ preventScroll: true }), 350); return;
+      }
+      if (act === "ev") { const n = Number(b.dataset.q); if (s === "R") setPass(passOfQ(n)); jumpTo(document.getElementById("ev-" + s + "-" + n)); return; }
+      if (act === "para") { const el = document.getElementById("pp-" + rPass + "-" + b.dataset.p); jumpTo(el); return; }
+      if (act === "submit") { confirmClick(b, () => submit(s)); return; }
+      if (act === "redo") { confirmClick(b, () => { MS[s] = {}; MS.sub[s] = false; delete MS.sc[s]; if (s === "R") MS.t.R = null; save(); LS.phase = "idle"; LS.steps = []; LS.step = 0; renderRunner(); }); return; }
+      if (act === "reset-test") { confirmClick(b, () => { stopAudio(); MS = blank(); save(); SP.idx = 0; SP.phase = "idle"; LS.phase = "idle"; LS.steps = []; LS.step = 0; LS.msg = ""; sec = "L"; renderRunner(); }); return; }
+      if (act === "pass") { setPass(Number(b.dataset.i)); return; }
+      if (act === "hl") { hlOn = !hlOn; b.setAttribute("aria-pressed", String(hlOn)); b.textContent = "Highlighter: " + (hlOn ? "on" : "off"); $$(".passage", R).forEach(p => p.classList.toggle("hl-on", hlOn)); return; }
+      if (act === "hl-clear") { $$("mark.hl", R).forEach(unwrap); return; }
+      if (act === "timer") { const k = b.dataset.k; if (tRunning(k)) MS.t[k] = { left: tLeft(k) }; else if (tLeft(k) > 0) MS.t[k] = { endAt: Date.now() + tLeft(k) * 1000 }; save(); paintTimer(k); return; }
+      if (act === "timer-reset") { const k = b.dataset.k; confirmClick(b, () => { MS.t[k] = null; save(); paintTimer(k); b.textContent = "Reset"; }); return; }
+      if (act === "wtab") { wTask = b.dataset.v; $$(".w-pane", R).forEach(p => { p.hidden = p.dataset.task !== wTask; }); $$('[data-act="wtab"]', R).forEach(x => x.setAttribute("aria-pressed", String(x === b))); return; }
+      if (act === "w-finish") { MS.sub.W = true; save(); renderSection(); const c = $("#wb1"); if (c) c.closest(".card").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+      if (act === "save-hist") {
+        const o = overall(MS); if (o.O == null) return;
+        const hist = store.get("mockHistory", []); hist.push({ at: Date.now(), id: cur.id, title: cur.title, L: o.L, R: o.R, W: o.W, S: o.S, O: o.O }); store.set("mockHistory", hist.slice(-30));
+        b.textContent = "Saved"; b.disabled = true; renderHistory("#runnerHistory"); return;
+      }
+      /* listening player */
+      if (act === "l-mode") { if (LS.phase === "playing" || LS.phase === "waiting") stopAudio(); LS.mode = b.dataset.v; LS.phase = "idle"; LS.steps = []; LS.step = 0; LS.msg = ""; paintPlayer(); return; }
+      if (act === "l-start") { LS.steps = buildSteps(null); LS.step = 0; LS.from = 0; runSteps(); return; }
+      if (act === "l-part") { LS.steps = buildSteps(Number(b.dataset.i)); LS.step = 0; LS.from = 0; runSteps(); jumpTo(document.getElementById("lp-" + b.dataset.i)); return; }
+      if (act === "l-cont") { runSteps(); return; }
+      if (act === "l-restart") { LS.step = 0; LS.from = 0; runSteps(); return; }
+      if (act === "l-pause") { LS.paused = true; if (LS.phase === "playing") Speech.pause(); paintPlayer(); return; }
+      if (act === "l-resume") { LS.paused = false; if (LS.phase === "playing") Speech.resume(); paintPlayer(); return; }
+      if (act === "l-stop") { stopAudio(); LS.msg = "Stopped. Press Continue to carry on from the same place."; paintPlayer(); return; }
+      if (act === "l-skip") { LS.skip = true; return; }
+      /* speaking */
+      if (act === "s-ask") { Speech.play([{ text: SP.steps[SP.idx].say, g: "m", i: 1 }]).catch(() => {}); return; }
+      if (act === "s-prep") { Speech.stop(); SP.phase = "prep"; SP.left = SP.steps[SP.idx].prep; clearInterval(SP.timer); SP.timer = setInterval(spTick, 1000); paintSpeak(); return; }
+      if (act === "s-answer") { startAnswer(); return; }
+      if (act === "s-stop") { if (SP.phase === "prep") { clearInterval(SP.timer); SP.timer = null; SP.phase = "idle"; SP.prepDone = true; paintSpeak(); } else endAnswer(); return; }
+      if (act === "s-next") { goStep(SP.idx + 1, true); return; }
+      if (act === "s-prev") { goStep(SP.idx - 1, false); return; }
+    });
+    R.addEventListener("mouseup", e => { if (!hlOn) return; const p = e.target.closest(".passage"); if (p) highlightSel(p); });
+    R.addEventListener("touchend", e => { if (!hlOn) return; const p = e.target.closest(".passage"); if (p) setTimeout(() => highlightSel(p), 60); });
+  }
+  Speech.onChange(() => { if (cur && sec === "L" && $("#player")) { const v = $(".voice-note"); if (v) v.textContent = "Voice: " + Speech.label() + ". Headphones help."; } });
+
+  return {
+    init() { wire(); },
+    route(h) {
+      const m = /^exam-(\d+)$/.exec(h);
+      if (m) open(Number(m[1]));
+      else { $("#examRunner").hidden = true; $("#examsIndex").hidden = false; renderIndex(); }
+    },
+    leave() { if (LS.phase === "playing" || LS.phase === "waiting") { stopAudio(); LS.msg = "Audio stopped because you left the test. Press Continue to carry on."; } },
+    dictReady() { if (cur && sec === "S") paintSpeak(); },
+    count: () => MOCKS.length,
+    best() { let b = null; MOCKS.forEach(m => { const o = overall(getMS(m.id)); if (o.O != null && (b == null || o.O > b)) b = o.O; }); return b; }
+  };
+})();
+
+MockUI.init();
+Speech.init().then(() => { const s = $("#dictSupport"); if (s) s.hidden = Speech.S.mode !== "none"; });
 start();
 </script>
 </body>
